@@ -1,8 +1,8 @@
 .christmas {
     --night: #06152b;
-    --gold: #f7d086;
+    --gold: #ffcd56;
     --paper: #fff9eb;
-    --festive-serif: 'Cormorant Garamond', Georgia, serif;
+    --festive-serif: 'Fraunces', Georgia, serif;
     --font-headline: var(--festive-serif);
 
     &:not(.dark) {
@@ -52,7 +52,7 @@
     }
 
     .site-brand {
-        font: 600 1.9rem/1 var(--festive-serif);
+        font: 650 1.5rem/1 var(--festive-serif);
         letter-spacing: -.035em;
         white-space: nowrap;
     }
@@ -76,7 +76,7 @@
     }
 
     .home-section-title {
-        font: 600 1.9rem/1.1 var(--festive-serif);
+        font: 650 1.5rem/1.1 var(--festive-serif);
     }
 
     .christmas-holly {
@@ -194,7 +194,7 @@
     text-shadow: 0 1px 8px #06152b;
 
     h1 {
-        font: 600 clamp(3rem, 6.35vw, 8rem)/1.08 var(--festive-serif) !important;
+        font: 650 clamp(2.25rem, 5vw, 7rem)/1.1 var(--festive-serif) !important;
         letter-spacing: -.045em;
         margin: 1rem 0 1.25rem;
     }
@@ -218,9 +218,10 @@
         margin-top: 2rem;
         border-radius: 2rem;
         text-shadow: none;
+        box-shadow: 0 4px 0 #d8821d;
         &:hover {
             background: var(--paper);
-            box-shadow: 0 0 22px #ffc55c45;
+            box-shadow: 0 4px 0 var(--gold);
         }
     }
 }
@@ -241,16 +242,13 @@
         margin: auto;
         max-width: 32em;
         text-wrap: balance;
-        font: italic 600 clamp(1.35rem, 2vw, 1.8rem)/1.25 var(--festive-serif);
+        font: italic 650 clamp(1.15rem, 2vw, 1.55rem)/1.25 var(--festive-serif);
     }
 }
 
 .nativity-copy figcaption, .christmas-blessing figcaption {
     color: var(--gold);
-    font-size: .75rem;
-    font-weight: 600;
-    text-transform: uppercase;
-    letter-spacing: .22em;
+    font: 650 1rem/1.25 var(--festive-serif);
     margin-top: 1rem;
 }
 
@@ -315,7 +313,7 @@
     }
 
     .christmas .site-brand {
-        font-size: 1.55rem;
+        font-size: 1.2rem;
     }
 
     // Match the layer used by the theme's important Tailwind utilities.
@@ -353,7 +351,7 @@
         width: 100%;
         padding: 2rem 1rem .75rem;
         h1 {
-            font-size: clamp(2.65rem, 12vw, 4.5rem) !important;
+            font-size: min(10.5vw, 4rem) !important;
         }
         .journal-button {
             margin-top: 1.25rem;
@@ -361,7 +359,7 @@
     }
 
     .nativity-journal h1 {
-        font-size: min(10vw, 3.75rem) !important;
+        font-size: min(9.25vw, 3.5rem) !important;
     }
 
     .nativity-journal .nativity-copy {
@@ -377,7 +375,7 @@
     }
 
     .christmas .site-brand {
-        font-size: 1.3rem;
+        font-size: 1.05rem;
         .bethlehem-star {
             width: 1.4rem;
         }

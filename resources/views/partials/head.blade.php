@@ -2,7 +2,7 @@
     <title>{{$attributes->get('title', view('partials.title'))}}</title>
     <meta name="theme-color" content="{{ $isChristmas ? '#06152b' : '#fcf8f1' }}">
     @if($isChristmas)
-        @php($christmasFont = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&display=swap')
+        @php($christmasFont = 'https://fonts.googleapis.com/css2?family=Fraunces:ital,wght,SOFT@0,650,100;1,650,100&display=swap')
         <link rel="preload" href="{{ $christmasFont }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
         <noscript><link rel="stylesheet" href="{{ $christmasFont }}"></noscript>
     @endif
