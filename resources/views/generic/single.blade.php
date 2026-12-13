@@ -88,6 +88,9 @@
                 @endif
             </div>
 
+            @unless(post_password_required())
+                @include('partials.reading-tools')
+            @endunless
             <article class="reading-article" aria-labelledby="reading-title">
                 @if($showThumbnail && !$isPortraitThumbnail)
                     @include('partials.posts.featured-image')
