@@ -65,6 +65,12 @@
                         <div class="health-chart-range"><time datetime="{{ $from }}">{{ $from }}</time><time datetime="{{ $to }}">{{ $to }}</time></div>
                         <p class="health-trend-method" id="{{ $chartId }}-help">Hover or tap the chart for values. With the chart focused, use ← and → to move between days.</p>
                         @if(count($chart['days']) === 1)<p class="health-trend-method">One day is available. More published days will reveal a trend.</p>@endif
+                        <div class="health-player" hidden>
+                            <button type="button" data-sonify>▶ Listen</button>
+                            <input type="range" min="0" step="1" value="0" aria-label="Audition a day">
+                            <output></output>
+                            <p>Play from the first to the last reading. Higher points play higher notes. Missing days are silent.</p>
+                        </div>
                         <details><summary>View daily values and source entries</summary><div class="health-table-wrap health-series-table"><table><caption>{{ $metric['label'] }} · {{ \App\Health\MetricCatalog::SOURCES[$metric['source']] }} · {{ $metric['unit'] }}</caption><thead><tr><th scope="col">Measurement date</th><th scope="col">{{ $metric['unit'] === 'timestamp' ? 'Latest time' : 'Value / average' }}</th><th scope="col">Minimum</th><th scope="col">Maximum</th><th scope="col">Readings</th></tr></thead><tbody>
                         @foreach($chart['days'] as $day)<tr><th scope="row"><a href="{{ get_permalink($day['post_id']) }}">{{ $day['date'] }} ↗</a></th>@foreach(['value', 'min', 'max'] as $field)<td>{{ \App\Health\Presentation::value(['value' => $day[$field], 'unit' => $metric['unit']]) }}</td>@endforeach<td>{{ $day['count'] }}</td></tr>@endforeach
                         </tbody></table></div></details>

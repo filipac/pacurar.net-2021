@@ -49,6 +49,7 @@
             <span class="health-count">{{ $query->found_posts }} {{ $query->found_posts === 1 ? 'entry' : 'entries' }}</span>
         </form>
         @if(count($posts))
+            @include('health.map')
             <div class="health-grid" x-data="healthMasonry">
                 @foreach($posts as $healthPost)
                     @php

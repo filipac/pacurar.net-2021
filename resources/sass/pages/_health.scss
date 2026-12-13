@@ -217,3 +217,202 @@
 .health-trend-tooltip time, .health-trend-tooltip span, .health-trend-tooltip small { display: block; font-size: 11px; line-height: 1.5; color: var(--on-surface-variant); }
 .health-trend-tooltip strong { display: block; font-size: 20px; margin-block: 3px; font-variant-numeric: tabular-nums; }
 .health-trend-tooltip small { margin-top: 5px; }
+
+// Personal telemetry. The chrome is ornamental, the chart scales and units stay unchanged.
+.health-journal {
+    .health-intro {
+        position: relative;
+        isolation: isolate;
+        align-items: center;
+        padding: clamp(1.3rem, 3vw, 2.5rem);
+        color: #fff7df;
+        background: #171632;
+        border: 2px solid #7570b9;
+        border-radius: 1.15rem;
+        box-shadow: 0 5px #0f102c;
+        overflow: hidden;
+        &::before {
+            content: '';
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            background:
+                linear-gradient(90deg, #17163260, #171632f2 63%),
+                var(--ginger-night) left 61% / cover;
+            image-rendering: pixelated;
+        }
+        h1 {
+            font: 400 clamp(3.1rem, 6vw, 5.2rem)/.95 var(--pixel-font) !important;
+            letter-spacing: 0;
+            overflow-wrap: anywhere;
+            text-shadow: 0 4px #654082, 4px 7px #141128;
+        }
+        .health-eyebrow {
+            color: #ffdd89;
+            display: flex;
+            align-items: center;
+            margin-bottom: .65rem;
+            gap: .75rem;
+            font-weight: 600;
+            text-shadow: 1px 2px #13142b;
+            &::before {
+                content: '';
+                width: 58px;
+                flex: 0 0 58px;
+                aspect-ratio: 1;
+                background: url('/wp-content/themes/pacurar2020/resources/ginger/pulse.png') center / contain no-repeat;
+                image-rendering: pixelated;
+            }
+        }
+        > p {
+            max-width: 39rem;
+            text-shadow: 1px 1px 2px #171632;
+            span {
+                color: #e0dcff;
+            }
+        }
+        .health-compare-link {
+            color: #7ff7d5;
+        }
+    }
+
+    .health-overview-grid {
+        gap: .7rem;
+        border: 0;
+        overflow: visible;
+        background: none;
+    }
+
+    .health-overview-item, .health-card, .health-featured-metric {
+        background: var(--surface-container-low);
+        border: 1px solid var(--outline-variant);
+        border-top: 5px solid var(--health-accent);
+        border-radius: .75rem;
+        box-shadow: 0 3px var(--outline-variant);
+        overflow-wrap: anywhere;
+    }
+    .health-overview-item {
+        padding: clamp(.8rem, 1.2vw, 1.1rem);
+    }
+    .health-big-number {
+        font-family: var(--font-label);
+        letter-spacing: -.06em;
+    }
+    .health-overview-value .health-big-number {
+        font-size: clamp(1.55rem, 2.65vw, 2.4rem);
+    }
+    .health-filters select {
+        max-width: 100%;
+    }
+}
+
+.health-map {
+    margin-bottom: 2.6rem;
+    h2 {
+        font: 400 2.1rem/1.1 var(--pixel-font) !important;
+    }
+    p {
+        font-size: .88rem;
+        color: var(--on-surface-variant);
+        margin: .4rem 0 1rem;
+    }
+    .map-scroll {
+        overflow: auto;
+        max-height: 23rem;
+        border-radius: .7rem;
+        background: var(--surface-container-low);
+        border: 1px solid var(--outline-variant);
+    }
+    table {
+        width: 100%;
+        border-spacing: .45rem;
+        border-collapse: separate;
+        text-align: center;
+        font: .78rem/1.35 var(--font-label);
+    }
+    th {
+        position: sticky;
+        background: var(--surface-container-low);
+        padding: .5rem;
+        &[scope=col] {
+            top: 0;
+        }
+        &:first-child {
+            left: 0;
+            text-align: left;
+            white-space: nowrap;
+        }
+    }
+    thead th:first-child {
+        z-index: 1;
+    }
+    td {
+        background: var(--surface-container);
+        min-width: 5rem;
+        color: var(--on-surface-variant);
+        border-radius: .35rem;
+    }
+    a {
+        display: block;
+        border-radius: inherit;
+        padding: .65rem;
+        color: var(--on-surface);
+        background: color-mix(in srgb, var(--health-accent) 24%, var(--surface-container-low));
+        border-left: .4rem solid var(--health-accent);
+        font-size: 1rem;
+        &:hover, &:focus-visible {
+            background: var(--primary);
+            color: var(--on-primary);
+        }
+    }
+}
+
+.health-trend-interactive .is-sounding {
+    fill: #ffce5c;
+    stroke: #3b285e;
+    stroke-width: 2;
+    r: 6;
+}
+
+.health-player:not([hidden]) {
+    display: flex;
+    flex-wrap: wrap;
+    width: 100%;
+    gap: .8rem 1.3rem;
+    align-items: center;
+    background: #1b193c;
+    color: #fff5df;
+    border-radius: .7rem;
+    margin: 1.15rem 0;
+    padding: 1.2rem;
+    button {
+        min-width: 6.7rem;
+        background: #74f2cd;
+        color: #151431;
+        border-radius: .3rem;
+        padding: .65rem;
+        font-weight: 650;
+        box-shadow: 0 3px #348780;
+    }
+    input {
+        flex: 1;
+        min-width: 6rem;
+        accent-color: #cabaff;
+    }
+    output {
+        font: 500 .9rem var(--font-label);
+        color: #ffda7c;
+    }
+    p {
+        flex-basis: 100%;
+        color: #d3cbf4;
+        font-size: .8rem;
+        margin: 0;
+    }
+}
+
+@media (max-width: 640px) {
+    .health-journal .health-intro::before {
+        background: linear-gradient(#17163275, #171632f2 60%), var(--ginger-night) center / cover;
+    }
+}
