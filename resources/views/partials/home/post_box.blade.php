@@ -13,7 +13,7 @@
     $hidden = get_post_meta($wpPost->ID, 'hide_thumbnail', true);
     $cover = !$hidden && $thumbnail ? wp_get_attachment_image($thumbnail, 'large', false, [
         'alt' => '', 'loading' => 'lazy', 'decoding' => 'async',
-        'sizes' => '(min-width: 1024px) 400px, (min-width: 768px) 50vw, 100vw',
+        'sizes' => 'auto, (min-width: 1280px) 720px, (min-width: 768px) 60vw, 100vw',
     ]) : null;
     $play = $slides ? add_query_arg(['wp-story-load-in-fullscreen' => 'true', 'wp-story-play-on-load' => 'true'], $permalink) : $permalink;
 @endphp
