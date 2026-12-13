@@ -35,7 +35,7 @@ export function initGinger() {
             const command = action.dataset.command;
             if (command === 'search') {
                 action.hidden = !query;
-            } else if (command === 'shuffle' && !document.querySelector('.journal-roll')?.getClientRects().length) {
+            } else if (command === 'shuffle' && !document.querySelector(':not(.journal-list) > .journal-mosaic > [data-size]')) {
                 action.hidden = true;
             } else {
                 action.hidden = !command.startsWith(query) && !normalize(action.textContent).includes(query);
