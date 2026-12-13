@@ -33,6 +33,36 @@ body.admin-bar header.fixed {
     }
 }
 
+.dial-up-key {
+    min-height: 44px;
+    flex-shrink: 0;
+    span {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        width: 78px;
+        height: 32px;
+        font: 400 22px/1 var(--pixel-font);
+        color: #14142e;
+        background: #d4d4d4;
+        box-shadow: inset 2px 2px #fff, inset -2px -2px #767676, 1px 1px #161628;
+    }
+    &:hover span {
+        background: #eee;
+    }
+    &:focus-visible {
+        outline: 2px solid currentColor;
+        outline-offset: 2px;
+    }
+    &:is(:active, [aria-pressed=true]) span {
+        color: #fff;
+        background: #000083;
+        box-shadow: inset 2px 2px #14142e, inset -2px -2px #eee;
+        padding: 2px 0 0 2px;
+    }
+}
+
 .navigation li.menu-item.depth-0 > a {
     display: inline-block;
     padding: .65rem .25rem;
@@ -108,6 +138,18 @@ body.admin-bar header.fixed {
     }
 }
 
+@media (max-width: 500px) {
+    .dial-up-key {
+        span {
+            width: 42px;
+            font-size: 19px;
+        }
+        svg {
+            display: none;
+        }
+    }
+}
+
 @media (max-width: 389px) {
     @layer utilities {
         .glass-nav nav {
@@ -115,7 +157,11 @@ body.admin-bar header.fixed {
         }
     }
 
+    .site-language .wpml-ls a {
+        padding-inline: .2rem;
+    }
+
     .site-brand svg {
-        width: 42vw;
+        width: min(9rem, 100vw - 13.5rem);
     }
 }

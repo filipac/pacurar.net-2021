@@ -3,10 +3,12 @@ import { sonify } from './components/sonify';
 import { readingTools } from './components/reading-tools';
 import { timeMachine } from './components/time-machine';
 import { initTeleport } from './components/teleport';
-import { familyHearts } from './components/secrets';
+import { familyHearts, initDialUp } from './components/secrets';
 import { initGinger } from './components/ginger';
 
 const ginger = initGinger();
+const dialUp = document.querySelector('.dial-up-key');
+if (dialUp) initDialUp(dialUp);
 initTeleport();
 const pattern = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
 let current = 0;

@@ -48,12 +48,12 @@ html {
     }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 500px) {
     @layer utilities {
         header .nav-controls {
             gap: 0 !important;
         }
-        header .nav-controls > button {
+        header .nav-controls > button:not(.dial-up-key) {
             padding-inline: .25rem !important;
         }
     }

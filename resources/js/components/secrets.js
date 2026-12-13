@@ -1,5 +1,15 @@
 import {motion} from './lab-utils';
 
+export function initDialUp(button) {
+    const enter = button.title;
+    button.addEventListener('click', () => {
+        const active = document.documentElement.classList.toggle('dial-up');
+        button.setAttribute('aria-pressed', String(active));
+        button.title = active ? button.dataset.return : enter;
+    });
+    button.hidden = false;
+}
+
 export function secretCommand(term, dialog) {
     if (term === 'sudo' || term === 'sudo make me a sandwich') {
         dialog.querySelector('.ginger-response').textContent = '🥪';
@@ -17,7 +27,7 @@ export function secretCommand(term, dialog) {
     }
     if (term === '1995') {
         dialog.close();
-        document.documentElement.classList.toggle('dial-up');
+        document.querySelector('.dial-up-key').click();
         return true;
     }
     return false;

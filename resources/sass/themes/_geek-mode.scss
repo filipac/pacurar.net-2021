@@ -34,7 +34,7 @@ html.dark.geek-mode {
         border-bottom: 2px solid var(--ink);
     }
 
-    .nav-controls [aria-pressed=true] {
+    .nav-controls [aria-pressed=true]:not(.dial-up-key) {
         background: var(--surface-container);
         outline: 1px solid var(--primary);
     }
@@ -229,7 +229,7 @@ html.dark.geek-mode {
     }
 }
 
-// A single-page visit to the dial-up era. Type 1995 again to return.
+// A single-page visit to the dial-up era.
 html.dial-up {
     body {
         background: #008080;

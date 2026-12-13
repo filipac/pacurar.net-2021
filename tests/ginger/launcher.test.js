@@ -59,6 +59,30 @@ test('typing filters all groups and stale posts cannot replace current results',
     await page.waitForSelector('#app-robot', {visible: true});
 });
 
+test('the 1995 header button and Ginger command share the same mode', async t => {
+    const page = await visit(t);
+    const state = () => page.$eval('.dial-up-key', button => [
+        document.documentElement.classList.contains('dial-up'),
+        button.getAttribute('aria-pressed'),
+        button.title,
+    ]);
+    const initial = await state();
+    assert.deepEqual(initial.slice(0, 2), [false, 'false']);
+    await page.click('.dial-up-key');
+    const pressed = await state();
+    assert.deepEqual(pressed.slice(0, 2), [true, 'true']);
+    assert.notEqual(pressed[2], initial[2]);
+    await page.click('.ginger-key');
+    await page.type('.ginger-prompt input', '1995');
+    await page.keyboard.press('Enter');
+    assert.deepEqual(await state(), initial);
+    await page.focus('.dial-up-key');
+    await page.keyboard.press('Space');
+    assert.deepEqual(await state(), pressed);
+    await page.keyboard.press('Enter');
+    assert.deepEqual(await state(), initial);
+});
+
 test('API bounds and public post fields', async t => {
     const page = await visit(t);
     const [statuses, hits] = await page.evaluate(async () => {

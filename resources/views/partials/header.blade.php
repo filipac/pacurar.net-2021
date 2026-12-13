@@ -19,7 +19,7 @@
             ]) !!}
         </div>
 
-        {{-- Right: Dark mode toggle + mobile menu --}}
+        {{-- Right: Launcher, display modes and mobile menu --}}
         <div class="nav-controls flex items-center gap-3">
             @stack('header-language')
             <button type="button" class="ginger-key" hidden aria-haspopup="dialog" aria-controls="ginger"
@@ -44,6 +44,21 @@
                     :aria-label="darkMode ? 'Switch to light mode' : 'Switch to dark mode'">
                 <span class="material-symbols-outlined text-on-surface text-xl" x-show="!darkMode">dark_mode</span>
                 <span class="material-symbols-outlined text-on-surface text-xl" x-show="darkMode" x-cloak>light_mode</span>
+            </button>
+
+            <button type="button" class="dial-up-key" hidden aria-pressed="false" @click="mobileOpen = false"
+                    aria-label="{{ ICL_LANGUAGE_CODE === 'ro' ? 'Mod dial-up 1995' : '1995 dial-up mode' }}"
+                    title="{{ ICL_LANGUAGE_CODE === 'ro' ? 'Înapoi în 1995' : 'Travel back to 1995' }}"
+                    data-return="{{ ICL_LANGUAGE_CODE === 'ro' ? 'Înapoi în prezent' : 'Back to today' }}">
+                <span>
+                    <svg aria-hidden="true" width="22" height="22" viewBox="0 0 11 11" shape-rendering="crispEdges">
+                        <path fill="#171732" d="M0 0h11v8H7v1h2v2H2V9h2V8H0z"/>
+                        <path fill="#fff" d="M1 1h9v6H1zM3 9h5v1H3z"/>
+                        <path fill="#008080" d="M2 2h7v4H2z"/>
+                        <path fill="#aaffdf" d="M3 2h1v1H3zm1 1h1v1H4zM3 4h1v1H3zm3 0h2v1H6z"/>
+                    </svg>
+                    1995
+                </span>
             </button>
 
             {{-- Mobile menu button --}}
