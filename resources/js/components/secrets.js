@@ -33,6 +33,56 @@ export function secretCommand(term, dialog) {
     return false;
 }
 
+export function initScreensaver() {
+    if (!window.HTMLDialogElement?.prototype.showModal) return;
+    const delay = 120_000;
+    let lastInput, timer, idleScreen;
+
+    // Keep a single timer. Mouse movements only update a timestamp.
+    function activity() {
+        lastInput = performance.now();
+    }
+
+    function restart() {
+        clearTimeout(timer);
+        idleScreen?.close();
+        idleScreen = null;
+        activity();
+        if (!document.hidden) timer = setTimeout(check, delay);
+    }
+
+    function check() {
+        const remaining = delay - (performance.now() - lastInput);
+        if (remaining > 0) {
+            timer = setTimeout(check, remaining);
+            return;
+        }
+        if (!motion() || !document.hasFocus() || document.fullscreenElement ||
+            document.activeElement?.matches('iframe, input, textarea, select, [contenteditable]') ||
+            document.querySelector('dialog[open], .beat-pad .is-playing, .health-player [data-playing]') ||
+            [...document.querySelectorAll('audio, video')].some(media => !media.paused && !media.ended)) {
+            return restart();
+        }
+
+        idleScreen = screensaver();
+        idleScreen.addEventListener('close', restart, {once: true});
+        for (const type of ['pointermove', 'wheel', 'touchstart', 'keydown']) {
+            idleScreen.addEventListener(type, event => {
+                if (event.cancelable) event.preventDefault();
+                event.stopPropagation();
+                event.currentTarget.close();
+            });
+        }
+    }
+
+    for (const type of ['pointermove', 'pointerdown', 'keydown', 'scroll', 'wheel', 'input', 'click', 'pause']) {
+        document.addEventListener(type, activity, {capture: true, passive: true});
+    }
+    document.addEventListener('visibilitychange', restart);
+    window.addEventListener('pageshow', restart);
+    restart();
+}
+
 function screensaver() {
     const screen = document.createElement('dialog');
     screen.className = 'dvd-screen';
@@ -71,6 +121,7 @@ function screensaver() {
         cancelAnimationFrame(frame);
         screen.remove();
     });
+    return screen;
 }
 
 export function familyHearts(button) {

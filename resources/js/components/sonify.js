@@ -35,6 +35,7 @@ export function sonify(player) {
     function pause() {
         clearTimeout(timer);
         timer = null;
+        play.removeAttribute('data-playing');
         play.textContent = '▶ Listen';
     }
 
@@ -54,6 +55,7 @@ export function sonify(player) {
             return;
         }
         if (cursor.value === cursor.max) cursor.value = 0;
+        play.setAttribute('data-playing', '');
         play.textContent = 'Ⅱ Pause';
         tick();
     };

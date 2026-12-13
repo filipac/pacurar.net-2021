@@ -83,6 +83,34 @@ test('the 1995 header button and Ginger command share the same mode', async t =>
     assert.deepEqual(await state(), initial);
 });
 
+test('DVD waits two idle minutes, wakes without scrolling and respects reduced motion', async t => {
+    const page = await visit(t);
+    const client = await page.createCDPSession();
+    await client.send('Emulation.setVirtualTimePolicy', {policy: 'pause'});
+    async function advance(budget) {
+        const done = new Promise(resolve => client.once('Emulation.virtualTimeBudgetExpired', resolve));
+        await client.send('Emulation.setVirtualTimePolicy', {policy: 'advance', budget});
+        await done;
+    }
+    const active = () => page.evaluate(() => !!document.querySelector('.dvd-screen[open]'));
+    await page.emulateMediaFeatures([{name: 'prefers-reduced-motion', value: 'reduce'}]);
+    await advance(121000);
+    assert.equal(await active(), false);
+    await page.emulateMediaFeatures([{name: 'prefers-reduced-motion', value: 'no-preference'}]);
+    await page.mouse.move(30, 200);
+    await advance(119000);
+    assert.equal(await active(), false);
+    await page.mouse.move(60, 200);
+    await advance(119000);
+    assert.equal(await active(), false);
+    await advance(1100);
+    assert.equal(await active(), true);
+    await page.keyboard.press('Space');
+    await advance(500);
+    assert.equal(await active(), false);
+    assert.equal(await page.evaluate(() => scrollY), 0);
+});
+
 test('API bounds and public post fields', async t => {
     const page = await visit(t);
     const [statuses, hits] = await page.evaluate(async () => {
