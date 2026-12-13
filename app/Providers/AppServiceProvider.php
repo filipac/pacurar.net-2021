@@ -343,8 +343,23 @@ class AppServiceProvider extends ServiceProvider
             );
         });
 
-        // custom rest endpoint to list my board games
         add_action('rest_api_init', function () {
+            register_rest_route('filipac/v1', '/search', [
+                'methods' => \WP_REST_Server::READABLE,
+                'permission_callback' => '__return_true',
+                'callback' => [\App\Http\Controllers\Wp\Search::class, 'suggestions'],
+                'args' => [
+                    'search' => [
+                        'type' => 'string',
+                        'required' => true,
+                        'minLength' => 2,
+                        'maxLength' => 100,
+                        'validate_callback' => 'rest_validate_request_arg',
+                        'sanitize_callback' => static fn ($value) => sanitize_text_field($value),
+                    ],
+                ],
+            ]);
+
             register_rest_route('filipac/v1', '/board-games', [
                 'methods'             => 'GET',
                 'permission_callback' => '__return_true', // 'is_user_logged_in
