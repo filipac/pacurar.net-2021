@@ -7,6 +7,7 @@
 
 html {
     --pixel-font: 'Jersey 10', monospace;
+    --ginger-star: url('/wp-content/themes/pacurar2020/resources/ginger/star.svg');
     --ginger-night: url('/wp-content/themes/pacurar2020/resources/ginger/dusk.png');
 }
 
@@ -228,7 +229,11 @@ html:has(#ginger[open]) {
             box-shadow: inset 3px 0 var(--lilac);
         }
     }
-    svg {
+    .ginger-star {
+        aspect-ratio: 1;
+        background: var(--ginger-star) center / contain no-repeat;
+    }
+    svg, .ginger-star {
         width: 1.3rem;
         flex-shrink: 0;
     }
@@ -276,8 +281,7 @@ html:has(#ginger[open]) {
     width: 5%;
     aspect-ratio: 1;
     transform: translate(-50%, -50%);
-    background: radial-gradient(#fff 10%, #ffe67c 36%, #ff9546 65%);
-    clip-path: polygon(44% 0,56% 0,56% 19%,63% 19%,63% 31%,94% 31%,94% 44%,81% 44%,81% 56%,75% 56%,75% 75%,81% 75%,81% 94%,69% 94%,69% 88%,56% 88%,56% 81%,44% 81%,44% 88%,31% 88%,31% 94%,19% 94%,19% 75%,25% 75%,25% 56%,19% 56%,19% 44%,6% 44%,6% 31%,37% 31%,37% 19%,44% 19%);
+    background: var(--ginger-star) center / contain no-repeat;
 }
 
 .ginger-message:not(:empty) {
@@ -307,6 +311,7 @@ html:has(#ginger[open]) {
         color: var(--lilac);
     }
     [data-game-action] {
+        min-width: 6rem;
         background: var(--mint);
         box-shadow: 0 3px #318885;
         color: var(--ink);
@@ -320,6 +325,9 @@ html:has(#ginger[open]) {
     .ginger-help {
         display: none;
     }
+    .ginger-response:not(:empty) {
+        bottom: 60%;
+    }
     .ginger-actions [data-command]:not([hidden]) {
         padding-inline: .45rem;
         font-size: .87rem;
@@ -331,8 +339,15 @@ html:has(#ginger[open]) {
     #ginger {
         width: min(34rem, 130dvh);
     }
-    .ginger-scene, #ginger-guide {
-        display: none;
+    #ginger-guide {
+        padding: .3rem .6rem;
+        font-size: .8rem;
+    }
+    #ginger:has(.ginger-game:not([hidden])) {
+        width: 98dvh;
+    }
+    .ginger-scene {
+        height: 5.5rem;
     }
     .ginger-bar, .ginger-score, .ginger-game-controls {
         padding-block: .2rem;

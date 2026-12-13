@@ -27,7 +27,7 @@
             </form>
             <div class="ginger-actions">
                 <button type="button" data-command="play">
-                    <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#ffce59" d="M7 0h2v3h1v2h5v2h-1v1h-1v1h-1v3h1v3h-2v-1H9v-1H7v1H5v1H3v-3h1V9H3V8H2V7H1V5h5V3h1z"/></svg>
+                    <span class="ginger-star" aria-hidden="true"></span>
                     {{ $play }} <kbd>play</kbd>
                 </button>
                 <a href="{{ home_url('/random') }}" data-command="random">
@@ -63,14 +63,14 @@
             </div>
             <div class="ginger-field" tabindex="0" aria-describedby="ginger-guide" role="group" aria-label="{{ $play }}">
                 <div class="ginger-sprite"></div>
-                <output class="ginger-message" aria-live="polite"></output>
+                <output class="ginger-message" aria-live="polite" data-paused="{{ $ro ? 'Pauză' : 'Paused' }}"></output>
             </div>
             <p id="ginger-guide">{{ $ro ? 'Mută-l pe Ginger cu ← → sau cu degetul. Prinde cât mai multe stele în 20 de secunde.' : 'Move Ginger with ← → or drag. Catch as many stars as you can in 20 seconds.' }}</p>
             <div class="ginger-game-controls">
                 <button type="button" data-back>← {{ $ro ? 'Înapoi' : 'Back' }}</button>
-                <button type="button" data-game-action data-start="{{ $ro ? 'Începe' : 'Start' }}"
-                        data-pause="{{ $ro ? 'Pauză' : 'Pause' }}" data-resume="{{ $ro ? 'Continuă' : 'Resume' }}"
-                        data-again="{{ $ro ? 'Încă o dată' : 'Play again' }}"></button>
+                <button type="button" data-game-action data-ready="{{ $ro ? 'Începe' : 'Start' }}"
+                        data-running="{{ $ro ? 'Pauză' : 'Pause' }}" data-paused="{{ $ro ? 'Continuă' : 'Resume' }}"
+                        data-finished="{{ $ro ? 'Încă o dată' : 'Play again' }}"></button>
             </div>
         </section>
     </div>

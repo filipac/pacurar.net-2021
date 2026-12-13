@@ -49,7 +49,7 @@ html.dark.geek-mode {
     }
 
     .nativity-copy h1, .journal-heading h1, .journal-search h1, .home-title,
-    .home-journal h2:not(.home-title), .reading-title, .reading-page-title, .post-title {
+    .home-journal h2:not(.home-title), .reading-title, .reading-page-title, .reading-next strong, .post-title {
         font-family: var(--pixel-font) !important;
         font-weight: 400 !important;
         letter-spacing: 0;
@@ -85,9 +85,13 @@ html.dark.geek-mode {
         display: none;
     }
 
-    .home-photo, .home-streak, .reading-paper {
+    .home-photo, .home-streak, .reading-next {
         border-radius: 3px;
         box-shadow: 6px 6px var(--shadow);
+    }
+
+    .home-photo-wrap .christmas-holly {
+        z-index: 2;
     }
 
     .home-photo {
@@ -216,10 +220,6 @@ html.dark.geek-mode {
 
     .journal-list .journal-post:is(:hover, :focus-within) .post-title a {
         color: var(--binding);
-    }
-
-    .reading-paper {
-        border: 2px solid var(--ink);
     }
 
     .entry-content pre {

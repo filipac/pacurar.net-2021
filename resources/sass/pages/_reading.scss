@@ -61,6 +61,38 @@
     min-width: 0;
 }
 
+// The star follows the article past the middle of the viewport, excluding comments.
+@supports (timeline-scope: --article) and (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+        body:has(.reading-article) {
+            timeline-scope: --article;
+
+            .reading-article {
+                view-timeline: --article block;
+                view-timeline-inset: 50% 50%;
+            }
+
+            header.glass-nav::after {
+                content: '';
+                position: absolute;
+                pointer-events: none;
+                inset: auto 0 -11px;
+                height: 20px;
+                background:
+                    var(--ginger-star) right center / 20px 20px no-repeat,
+                    linear-gradient(90deg, var(--primary), #ff9a65, #ffcd56) left center / calc(100% - 10px) 4px no-repeat;
+                animation: article-progress linear both;
+                animation-timeline: --article;
+            }
+        }
+    }
+}
+
+@keyframes article-progress {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(0); }
+}
+
 .reading-cover {
     max-width: 70rem;
     margin: 0 auto;

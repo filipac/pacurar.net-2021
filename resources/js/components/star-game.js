@@ -29,11 +29,11 @@ export function createStarGame(game) {
         action.textContent = action.dataset[next];
         keys.clear();
         cancelAnimationFrame(frame);
-        message.textContent = next === 'again' ? '★ ' + points : next === 'resume' ? action.dataset.pause : '';
+        message.textContent = next === 'finished' ? '★ ' + points : next === 'paused' ? message.dataset.paused : '';
     }
 
     function stop() {
-        setState('start');
+        setState('ready');
         for (const star of stars) star.node.remove();
         stars.clear();
         cat.classList.remove('is-happy');
@@ -53,14 +53,15 @@ export function createStarGame(game) {
     function tick(now) {
         const dt = Math.min((now - previous) / 1000, .1);
         previous = now;
-        remaining -= dt;
-        seconds.textContent = Math.max(0, Math.ceil(remaining));
+        const before = Math.ceil(remaining);
+        remaining = Math.max(0, remaining - dt);
+        if (before !== Math.ceil(remaining)) seconds.textContent = Math.ceil(remaining);
         if (remaining <= 0) {
             if (points > record) {
                 best.textContent = record = points;
                 try { localStorage.setItem('gingerBest', record); } catch { /* Session only. */ }
             }
-            setState('again');
+            setState('finished');
             action.focus();
             return;
         }
@@ -89,18 +90,20 @@ export function createStarGame(game) {
                 stars.delete(star);
             }
         }
-        happy -= dt;
-        cat.classList.toggle('is-happy', happy > 0);
+        if (happy > 0) {
+            happy -= dt;
+            cat.classList.toggle('is-happy', happy > 0);
+        }
         frame = requestAnimationFrame(tick);
     }
 
     function toggle() {
-        if (state === 'pause') {
-            setState('resume');
+        if (state === 'running') {
+            setState('paused');
             return;
         }
-        if (state === 'again') ready();
-        setState('pause');
+        if (state === 'finished') ready();
+        setState('running');
         field.focus({preventScroll: true});
         previous = performance.now();
         frame = requestAnimationFrame(tick);
@@ -112,14 +115,14 @@ export function createStarGame(game) {
             event.preventDefault();
             toggle();
         }
-        if (state === 'pause' && ['ArrowLeft', 'ArrowRight'].includes(event.key)) {
+        if (state === 'running' && ['ArrowLeft', 'ArrowRight'].includes(event.key)) {
             event.preventDefault();
             keys.add(event.key);
         }
     });
     game.addEventListener('keyup', event => keys.delete(event.key));
     function aim(event) {
-        if (state !== 'pause') return;
+        if (state !== 'running') return;
         const bounds = field.getBoundingClientRect();
         move((event.clientX - bounds.left) / bounds.width * width);
     }
@@ -128,8 +131,12 @@ export function createStarGame(game) {
         aim(event);
     });
     field.addEventListener('pointermove', aim);
-    window.addEventListener('blur', () => {
-        if (state === 'pause') setState('resume');
+    function pause() {
+        if (state === 'running') setState('paused');
+    }
+    window.addEventListener('blur', pause);
+    document.addEventListener('visibilitychange', () => {
+        if (document.hidden) pause();
     });
     return {ready, stop};
 }
