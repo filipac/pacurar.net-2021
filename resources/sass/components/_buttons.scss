@@ -28,33 +28,8 @@
     border-color: var(--outline-variant);
 }
 
-.journal-cta {
-    position: relative;
-    padding-right: 4rem;
-    border: 1px solid var(--outline-variant);
-    border-radius: 1rem;
-    background: var(--sunshine-soft);
-    color: var(--on-surface);
-    transition: background 180ms ease;
-    &:after {
-        content: '↗';
-        position: absolute;
-        right: 1.5rem;
-        top: 50%;
-        transform: translateY(-50%);
-        color: var(--primary);
-        font-size: 2rem;
-    }
-    &:hover {
-        background: var(--surface-container);
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
     .journal-button {
-        transition: none !important;
-    }
-    .journal-cta {
         transition: none !important;
     }
     .journal-button:hover {

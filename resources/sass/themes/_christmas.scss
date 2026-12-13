@@ -1,0 +1,283 @@
+.christmas {
+    --night: #06152b;
+    --gold: #ffcd56;
+    --paper: #fff9eb;
+    --font-headline: var(--journal-font);
+
+    &:not(.dark) {
+        --surface: #fcf8ef;
+        --surface-container: #eee8d8;
+        --surface-container-low: #fffdf7;
+        --surface-container-high: #e6deca;
+        --primary: #a02737;
+        --primary-container: #831e30;
+        --on-surface: #133b36;
+        --on-surface-variant: #465955;
+        --outline: #666451;
+        --outline-variant: #ded4bf;
+        --accent: var(--primary);
+        --sunshine: #dfb25d;
+        --sunshine-soft: #f7edcf;
+    }
+
+    &.dark {
+        --surface: #0a192a;
+        --surface-container: #1c344b;
+        --surface-container-low: #11253a;
+        --surface-container-high: #264259;
+        --primary: var(--gold);
+        --primary-container: #743641;
+        --on-surface: var(--paper);
+        --on-surface-variant: #c3ced7;
+        --outline: #a0b0bb;
+        --outline-variant: #344b61;
+        --accent: var(--primary);
+        --sunshine: #d7ad60;
+        --sunshine-soft: #19333b;
+        --on-primary: var(--night);
+    }
+
+    .glass-nav, .nativity {
+        --primary: var(--gold);
+        --color-primary: var(--gold);
+        --on-primary: var(--night);
+        --color-on-surface: var(--paper);
+        --color-on-surface-variant: var(--gold);
+        --surface-container: #19314b;
+        --color-surface-container: #19314b;
+        color: var(--paper);
+        background: var(--night);
+        border-bottom: 1px solid #f7d08645;
+    }
+
+    .home-title {
+        font-size: clamp(3.5rem, 6vw, 5rem) !important;
+    }
+
+    .christmas-holly {
+        height: auto;
+        pointer-events: none;
+        position: absolute;
+        z-index: 1;
+        width: clamp(5rem, 11vw, 9.5rem);
+        right: -.5rem;
+        top: -.5rem;
+    }
+
+    .reading-paper .christmas-holly {
+        right: 0;
+        width: clamp(3.5rem, 10vw, 6rem);
+        top: 0;
+        transform: translateY(-55%);
+    }
+
+    .reading-paper-with-cover .christmas-holly {
+        top: -1.5rem;
+        transform: translateY(-45%);
+    }
+
+    .home-photo::before {
+        background: repeating-linear-gradient(45deg, #ab253a 0 8px, #fff4d8 8px 16px);
+    }
+
+    .site-footer::before {
+        background: var(--sunshine);
+    }
+}
+
+.bethlehem-star {
+    color: var(--gold);
+    width: 2.5rem;
+}
+
+.nativity {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: grid;
+    align-items: center;
+    min-height: 37vw;
+    padding: clamp(1.5rem, 3vw, 3rem) 0;
+}
+
+// One gentle flurry on arrival, behind the text and clear of the manger.
+.nativity::before {
+    content: '';
+    position: absolute;
+    inset: -6rem 0 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(circle at 35px 52px, #fff9 1px, transparent 2px) 0 0 / 241px 171px,
+        radial-gradient(circle at 80px 15px, #fff6 .8px, transparent 1.6px) 0 0 / 147px 137px,
+        radial-gradient(circle at 5px 78px, #fff5 1px, transparent 2.5px) 0 0 / 313px 218px;
+    mask-image: linear-gradient(black, transparent 90%);
+    @media (prefers-reduced-motion: no-preference) {
+        animation: christmas-snow 4.8s ease-out both;
+    }
+}
+
+@keyframes christmas-snow {
+    to {
+        transform: translate(1rem, 6rem);
+    }
+}
+
+.nativity-scene {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 70% center;
+    mask-image: linear-gradient(to right, #0008 33%, black 56%);
+}
+
+.nativity-copy {
+    width: 48%;
+    text-align: center;
+    padding: 0 1rem;
+    color: var(--paper);
+    text-shadow: 0 1px 8px #06152b;
+
+    h1 {
+        font: 650 clamp(2.25rem, 5vw, 7rem)/1.1 var(--journal-font) !important;
+        letter-spacing: -.045em;
+        margin: 1rem 0 1.25rem;
+    }
+
+    em {
+        color: var(--gold);
+    }
+
+    figure {
+        margin: 0;
+    }
+
+    blockquote {
+        max-width: 22em;
+        margin: auto;
+        font: clamp(1.1rem, 1.55vw, 1.6rem)/1.55 Georgia, serif;
+        text-wrap: balance;
+    }
+
+    .journal-button {
+        margin-top: 2rem;
+        border-radius: 2rem;
+        text-shadow: none;
+        box-shadow: 0 4px 0 #d8821d;
+        &:hover {
+            background: var(--paper);
+            box-shadow: 0 4px 0 var(--gold);
+        }
+    }
+}
+
+.christmas-blessing {
+    margin: 0;
+    padding: 2rem 1rem;
+    text-align: center;
+    background: var(--night);
+    color: var(--paper);
+
+    .bethlehem-star {
+        width: 2rem;
+        margin: 0 auto .75rem;
+    }
+
+    blockquote {
+        margin: auto;
+        max-width: 32em;
+        text-wrap: balance;
+        font: italic 650 clamp(1.15rem, 2vw, 1.55rem)/1.25 var(--journal-font);
+    }
+}
+
+.nativity-copy figcaption, .christmas-blessing figcaption {
+    color: var(--gold);
+    font: 650 1rem/1.25 var(--journal-font);
+    margin-top: 1rem;
+}
+
+.christmas-ornament {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: .75rem;
+    &::before, &::after {
+        content: '';
+        height: 1px;
+        width: 5rem;
+        background: linear-gradient(to right, transparent, var(--gold));
+    }
+    &::after {
+        transform: rotate(180deg);
+    }
+}
+
+.nativity-journal {
+    min-height: 0;
+    padding: 0;
+
+    .nativity-scene {
+        left: auto;
+        width: min(100%, 64rem);
+        height: auto;
+        position: relative;
+        grid-area: 1/1;
+        justify-self: end;
+        mask-image: linear-gradient(to right, transparent, black 45%);
+    }
+
+    .nativity-copy {
+        grid-area: 1/1;
+    }
+
+    .journal-heading {
+        justify-content: center;
+        border: none;
+        margin: 0;
+        padding: 1.5rem 0;
+
+        p {
+            color: var(--gold);
+            margin: .75rem 0 0;
+        }
+    }
+}
+
+@media (max-width: 767px) {
+    .nativity {
+        display: flex;
+        flex-direction: column-reverse;
+        padding: 0;
+    }
+
+    .nativity .nativity-scene {
+        width: 100%;
+        height: min(76vw, 24rem);
+        position: static;
+        object-position: right center;
+        mask-image: linear-gradient(to bottom, transparent, black 12%);
+    }
+
+    .nativity-copy {
+        width: 100%;
+        padding: 2rem 1rem .75rem;
+        h1 {
+            font-size: min(10.5vw, 4rem) !important;
+        }
+        .journal-button {
+            margin-top: 1.25rem;
+        }
+    }
+
+    .nativity-journal h1 {
+        font-size: min(9.25vw, 3.5rem) !important;
+    }
+
+    .nativity-journal .nativity-copy {
+        padding-block: 0;
+    }
+}

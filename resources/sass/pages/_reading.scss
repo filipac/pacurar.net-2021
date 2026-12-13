@@ -1,5 +1,6 @@
 .reading-header {
-    max-width: 62rem;
+    text-align: center;
+    max-width: 64rem;
     margin: 0 auto 2.75rem;
 }
 
@@ -8,7 +9,7 @@
     align-items: center;
     gap: 0.65rem;
     min-height: 2.5rem;
-    font-size: 0.8rem;
+    font-size: .9rem;
     font-weight: 600;
     color: var(--on-surface-variant);
 }
@@ -18,22 +19,22 @@
 }
 
 .reading-categories {
-    margin: 2rem 0 1.25rem;
-    font-family: 'JetBrains Mono', monospace;
-    font-size: 0.7rem;
+    justify-content: center;
+    margin: 1.25rem 0;
 }
 
 .reading-title {
-    max-width: 58rem;
+    margin: auto;
+    font: 650 clamp(2.4rem, 5vw, 4.65rem)/1.08 var(--journal-font) !important;
     letter-spacing: -0.045em;
-    line-height: 1.08;
     text-wrap: balance;
     overflow-wrap: anywhere;
 }
 
 .reading-meta {
+    justify-content: center;
     margin-top: 1.75rem;
-    font-size: 0.8rem;
+    font-size: .9rem;
     color: var(--on-surface-variant);
 }
 
@@ -72,7 +73,8 @@
     height: auto;
     max-height: 38rem;
     margin: 0 auto;
-    border: 1px solid var(--outline-variant);
+    border: 2px solid var(--ink);
+    box-shadow: 0 5px var(--ink);
     border-radius: 1.2rem;
 }
 
@@ -126,6 +128,12 @@
         align-items: center;
         gap: 3rem;
 
+        .reading-header {
+            text-align: left;
+        }
+        .reading-meta, .reading-categories {
+            justify-content: flex-start;
+        }
         .reading-cover-image {
             max-height: min(24rem, 50svh);
             max-width: 100%;
@@ -133,25 +141,46 @@
     }
 }
 
+.reading-page-title {
+    text-align: center;
+    font-size: clamp(2.35rem, 5vw, 3.75rem) !important;
+    margin-bottom: 2.5rem;
+}
+
+.reading-page-cover {
+    border: 2px solid var(--ink);
+    border-radius: 1rem;
+    box-shadow: 0 4px var(--ink);
+    margin-bottom: 2.5rem;
+    overflow: hidden;
+}
+
+.reading-meta a {
+    color: var(--primary);
+    font-weight: 600;
+    &:hover {
+        text-decoration: underline !important;
+    }
+}
+
 .reading-paper {
     position: relative;
-    max-width: 56rem;
+    max-width: 46rem;
     margin: 0 auto;
-    padding: clamp(1.25rem, 5vw, 3.5rem);
-    border: 1px solid var(--outline-variant);
-    border-top: 4px solid var(--sunshine);
-    border-radius: 1rem;
-    background: var(--surface-container-low);
-    box-shadow: 0 8px 28px var(--paper-shadow);
+    padding-top: clamp(2rem, 4vw, 3.25rem);
+    border-top: 2px dashed var(--outline-variant);
 }
 
 .reading-paper-with-cover {
-    margin-top: 2rem;
+    margin-top: 3rem;
+    border: 0;
+    padding-top: 0;
 }
 
 .reading-paper .entry-content {
     color: var(--on-surface);
-    line-height: 1.9;
+    line-height: 1.85;
+    overflow-wrap: anywhere;
     > :first-child {
         margin-top: 0;
     }
@@ -159,8 +188,8 @@
         margin-bottom: 0;
     }
     h2, h3 {
-        font-family: 'Space Grotesk', sans-serif;
-        font-weight: 700;
+        font-family: var(--journal-font);
+        font-weight: 650;
         letter-spacing: -0.03em;
         line-height: 1.25;
     }
@@ -171,7 +200,9 @@
         font-size: clamp(1.25rem, 2.5vw, 1.5rem) !important;
     }
     blockquote {
+        padding: 1.25rem 1.5rem;
         border-left: 4px solid var(--primary);
+        font: italic 650 1.3rem/1.5 var(--journal-font);
         border-radius: 0 0.65rem 0.65rem 0;
         background: var(--sunshine-soft);
     }
@@ -206,7 +237,7 @@
 .reading-tags a {
     padding: 0.4rem 0.7rem;
     border: 1px solid var(--outline-variant);
-    border-radius: 0.4rem;
+    border-radius: 2rem;
     font-size: 0.75rem;
     color: var(--on-surface-variant);
 }
@@ -221,7 +252,7 @@
     align-items: center;
     gap: 0.5rem;
     min-height: 2.5rem;
-    font-size: 0.8rem;
+    font-size: .9rem;
     font-weight: 600;
     color: var(--primary);
 }
@@ -265,7 +296,10 @@
         margin-top: 1rem;
     }
     .reading-paper {
-        border-top-color: var(--primary);
+        background: var(--sunshine-soft);
+        border: 2px solid var(--ink);
+        border-radius: .5rem;
+        padding: clamp(1.5rem, 5vw, 3rem);
     }
 }
 
@@ -278,26 +312,53 @@
     .reading-header {
         margin-bottom: 1.75rem;
     }
-    .reading-title {
-        line-height: 1.15;
-    }
     .reading-categories {
         margin-top: 1.25rem;
     }
     .reading-meta {
         gap: 0.65rem 1rem !important;
     }
-    .reading-meta > * + * {
-        gap: 1rem;
+    .reading-meta > * + *:before {
+        display: none;
     }
-    .reading-cover-image, .reading-paper {
+    .reading-cover-image {
         border-radius: 0.75rem;
     }
-    .reading-paper-with-cover {
-        margin-top: 1rem;
-    }
+
     .reading-paper .entry-content {
         font-size: 1.05rem !important;
         line-height: 1.85;
+    }
+}
+
+.reading-next {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+    gap: .4rem 1rem;
+    width: min(100%, 46rem);
+    margin: 3rem auto;
+    padding: clamp(1.25rem, 4vw, 2rem);
+    border-radius: 1rem;
+    border: 2px solid var(--ink);
+    box-shadow: 0 4px var(--ink);
+    background: var(--sunshine-soft);
+    font-size: .9rem;
+    color: var(--on-surface-variant);
+
+    strong {
+        color: var(--on-surface);
+        font: 650 clamp(1.4rem, 3vw, 2rem)/1.2 var(--journal-font);
+        letter-spacing: -.03em;
+        overflow-wrap: anywhere;
+    }
+    span:last-child {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        color: var(--primary);
+        font-size: 2rem;
+    }
+    &:hover strong {
+        color: var(--primary);
     }
 }

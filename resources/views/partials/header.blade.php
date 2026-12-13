@@ -5,11 +5,9 @@
 >
     <nav class="flex justify-between items-center px-4 md:px-8 h-20 max-w-7xl mx-auto">
         {{-- Left: Brand --}}
-        <div class="flex items-center gap-3">
-            <a href="{{ get_bloginfo('url') }}" class="site-brand flex items-center gap-2 no-neon" aria-label="{{ get_bloginfo('name') }}">
-                <span style="max-width: 180px;" aria-hidden="true">@include('partials.logo')</span>
-            </a>
-        </div>
+        <a href="{{ get_bloginfo('url') }}" class="site-brand no-neon" aria-label="{{ get_bloginfo('name') }}">
+            <span aria-hidden="true">@include('partials.logo')</span>
+        </a>
 
         {{-- Center: Nav links (desktop) --}}
         <div class="hidden md:block">
@@ -22,7 +20,8 @@
         </div>
 
         {{-- Right: Dark mode toggle + mobile menu --}}
-        <div class="flex items-center gap-3">
+        <div class="nav-controls flex items-center gap-3">
+            @stack('header-language')
             {{-- Geek mode toggle --}}
             <button @click="geekMode = !geekMode; if(geekMode) { darkMode = true; localStorage.setItem('darkMode', 'true'); } localStorage.setItem('geekMode', geekMode)"
                     class="p-2 rounded-lg hover:bg-surface-container transition-colors"

@@ -68,18 +68,14 @@
 
     @endif
     @if(count($byType['comment']) > 0)
-<h2 id="comments">
-    @if(1 == $byType['comment'])
-    @if(ICL_LANGUAGE_CODE == 'ro')
-        Acest articol are doar un comentariu.
-        @else
-        This article has a single comment.
-        @endif
-    @else
-        {{ ($byType['comment'] == 1 ? (ICL_LANGUAGE_CODE == 'ro' ? '1 comentariu la acest articol' : '1 comment to this article'): count($byType['comment']).(ICL_LANGUAGE_CODE == 'ro' ? ' comentarii la acest articol' : ' comments to this article')) }}
-    @endif
-</h2>
-
+        <h2 id="comments">
+            {{ count($byType['comment']) }}
+            @if(count($byType['comment']) === 1)
+                {{ ICL_LANGUAGE_CODE === 'ro' ? 'comentariu' : 'comment' }}
+            @else
+                {{ ICL_LANGUAGE_CODE === 'ro' ? 'comentarii' : 'comments' }}
+            @endif
+        </h2>
     <div class="navigation">
         <div class="alignleft">{!! previous_comments_link() !!}
         </div>

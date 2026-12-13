@@ -470,17 +470,9 @@ class AppServiceProvider extends ServiceProvider
 
     public function shareViewData(): void
     {
-        add_filter('template_include', function ($template) {
-
-            // Share global view data
-            // view()->share('data_name', 'data');
-
-            // Sharing data with specific view
-            // view()->composer(['components.sidebar'], 'App\Http\ViewComposers\SidebarComposer');
-
-            return $template;
-        });
-
+        // December 1 through Epiphany, in the site's timezone.
+        $monthDay = (int) wp_date('md');
+        view()->share('isChristmas', $monthDay >= 1201 || $monthDay <= 106);
 
         add_filter('the_content', function ($content) {
             if (is_single()) {
@@ -536,34 +528,12 @@ class AppServiceProvider extends ServiceProvider
         }, 10, 2);
 
         add_action('template_redirect', function () {
-            if (is_search()) {
-                if (isset($_GET['submit']) && $_GET['submit'] = 'Ma+simt+baftos') {
-                    if (Post::queriedPosts()->count() > 0) {
-                        $post = Post::queriedPosts()->first();
-                        if ($post instanceof Post) {
-                            wp_redirect(get_permalink($post->wpPost()));
-                            die;
-                        }
-                    }
+            if (is_search() && in_array($_GET['submit'] ?? '', ['lucky', 'Ma simt baftos', 'I feel lucky'], true)) {
+                $post = Post::queriedPosts()->first();
+                if ($post instanceof Post) {
+                    wp_redirect(get_permalink($post->wpPost()));
+                    exit;
                 }
-                $randomNaviColor = function () {
-                    return collect([
-                        'bg-blue-600 text-white',
-                        'bg-red-600  text-white',
-                        'bg-yellow',
-                        'bg-green-600',
-                    ])->random(2)->first();
-                };
-                add_action('wp_pagenavi_class_pages', $randomNaviColor);
-                add_action('wp_pagenavi_class_first', $randomNaviColor);
-                add_action('wp_pagenavi_class_previouspostslink', $randomNaviColor);
-                add_action('wp_pagenavi_class_extend', $randomNaviColor);
-                add_action('wp_pagenavi_class_smaller', $randomNaviColor);
-                add_action('wp_pagenavi_class_page', $randomNaviColor);
-                add_action('wp_pagenavi_class_current', $randomNaviColor);
-                add_action('wp_pagenavi_class_larger', $randomNaviColor);
-                add_action('wp_pagenavi_class_nextpostslink', $randomNaviColor);
-                add_action('wp_pagenavi_class_last', $randomNaviColor);
             }
         });
 

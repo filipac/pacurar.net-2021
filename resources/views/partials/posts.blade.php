@@ -1,35 +1,68 @@
-@php
-    // Pair cards between full-width notes/interludes without changing post order.
-    $postRows = [];
-    $unpaired = null;
-    foreach ($posts as $entry) {
-        $isInterlude = class_basename($entry) == 'stdClass' && $entry->ID == 'rand';
-        $wide = $isInterlude || has_post_format('aside', $entry->wpPost());
-        if ($wide && $unpaired !== null) {
-            $postRows[$unpaired]['wide'] = true;
-            $unpaired = null;
-        } elseif (!$wide) {
-            $unpaired = $unpaired === null ? count($postRows) : null;
+@php $journal = new \App\View\Journal(); @endphp
+<div class="journal-posts">
+    @foreach($posts as $entry)
+        @if($entry instanceof \App\Models\Wp\Post\Post)
+            @php
+                global $post;
+                $post = $entry->wpPost();
+                setup_postdata($post);
+            @endphp
+            @include('partials.home.post_box', ['wpPost' => $post])
+        @elseif($entry->ID === 'rand')
+            <div class="journal-post-interlude">
+                @include('partials.home.post_random_box')
+            </div>
+        @endif
+    @endforeach
+    @php(wp_reset_postdata())
+</div>
+<script>
+    // Size the cached markup before Alpine starts, without moving posts or measuring images.
+    (() => {
+        const grid = document.currentScript.previousElementSibling;
+        const patterns = [
+            [],
+            ['wide', 'banner'],
+            ['large small', 'small large'],
+            [
+                'feature compact compact', 'compact feature compact',
+                'small regular regular', 'regular regular small',
+                'wide large small', 'large small wide',
+            ],
+        ];
+
+        let last = '';
+        try {
+            last = sessionStorage.getItem('journalOpening');
+        } catch { /* Storage is optional. */ }
+
+        const group = [];
+        let opening = true;
+        function place() {
+            if (!group.length) return;
+            const options = patterns[group.length].filter(pattern => pattern !== last);
+            last = options[Math.floor(Math.random() * options.length)];
+            if (opening) {
+                try {
+                    sessionStorage.setItem('journalOpening', last);
+                } catch { /* Still shuffle in private browsing. */ }
+                opening = false;
+            }
+
+            const sizes = last.split(' ');
+            group.forEach((card, index) => card.dataset.size = sizes[index]);
+            group.length = 0;
         }
-        $postRows[] = ['post' => $entry, 'wide' => $wide, 'interlude' => $isInterlude];
-    }
-    if ($unpaired !== null) {
-        $postRows[$unpaired]['wide'] = true;
-    }
-@endphp
-<div class="journal-posts grid grid-cols-1 md:grid-cols-2 gap-6">
-@foreach($postRows as $row)
-@php
-    $_post = $row['post'];
-    global $post;
-    if($_post instanceof App\Models\Wp\Post\Post) {
-        $post = $_post->wpPost();
-        setup_postdata($post);
-    }
-@endphp
-<div class="journal-post-row {{ $row['wide'] ? 'journal-post-wide md:col-span-2' : '' }} {{ $row['interlude'] ? 'journal-post-interlude' : '' }}">
-    @includeWhen($row['interlude'], 'partials.home.post_random_box', ['_post' => $_post])
-    @includeWhen(class_basename($_post) == 'Post', 'partials.home.post_box', ['_post' => $_post])
-</div>
-@endforeach
-</div>
+
+        for (const card of grid.children) {
+            if (card.matches('.journal-post-row:not(.journal-note-row)')) {
+                group.push(card);
+                if (group.length === 3) place();
+            } else {
+                place();
+            }
+        }
+        place();
+        grid.classList.add('journal-mosaic');
+    })();
+</script>

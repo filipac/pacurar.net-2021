@@ -5,7 +5,7 @@
     'usesLivewire' => false,
 ])
 <!DOCTYPE html>
-<html {!! get_language_attributes() !!} prefix="og: http://ogp.me/ns#"
+<html @class(['christmas' => $isChristmas]) {!! get_language_attributes() !!} prefix="og: http://ogp.me/ns#"
       x-data="{ darkMode: localStorage.getItem('darkMode') !== null ? localStorage.getItem('darkMode') === 'true' : window.matchMedia('(prefers-color-scheme: dark)').matches, geekMode: localStorage.getItem('geekMode') === 'true' }"
       :class="{ 'dark': darkMode, 'geek-mode': geekMode }">
 @include('partials.head')

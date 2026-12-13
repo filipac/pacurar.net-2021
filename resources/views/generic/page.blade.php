@@ -12,7 +12,7 @@
                 @endif
             @endpush
             @if(has_post_thumbnail())
-                <div class="w-full mb-8 overflow-hidden" style="border-radius: 0.25rem;">
+                <div class="reading-page-cover">
                     {!! wp_get_attachment_image(
                         get_post_thumbnail_id(),
                         'full',
@@ -30,7 +30,7 @@
             @endif
 
             @unless(get_post_meta(get_the_ID(), 'no-title', true) == '1')
-                <h1 class="font-headline text-3xl md:text-5xl font-bold text-on-surface mb-8">
+                <h1 class="reading-title reading-page-title">
                     {{ the_title() }}
                 </h1>
             @endunless
@@ -39,7 +39,7 @@
                 {!! the_content() !!}
             </div>
 
-            <div class="mt-12">
+            <div class="reading-comments">
                 {!! comments_template('/comments.php') !!}
             </div>
         @endwhile
