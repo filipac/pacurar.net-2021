@@ -24,8 +24,13 @@ body.admin-bar header.fixed {
     }
 }
 
-:is(.dark, .christmas) .site-brand image {
-    filter: drop-shadow(0 0 7px #fff9eb);
+:is(.dark, .christmas) .site-brand {
+    rect {
+        fill: currentColor;
+    }
+    .logo-initial {
+        fill: var(--night, var(--surface-container-low));
+    }
 }
 
 .navigation li.menu-item.depth-0 > a {
