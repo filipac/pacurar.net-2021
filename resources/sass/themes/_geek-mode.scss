@@ -1,110 +1,230 @@
-/* Geek Mode - CRT / Terminal aesthetic */
+// The same twilight palette as Ginger's village. Keep long-form copy in its reading face.
+html.dark.geek-mode {
+    --night: #10112a;
+    --surface: var(--night);
+    --surface-container-low: #1b1c3b;
+    --surface-container: #2a2850;
+    --surface-container-high: #423a70;
+    --primary: #72f5cd;
+    --primary-container: #285458;
+    --on-primary: var(--night);
+    --on-surface: #fff7e2;
+    --on-surface-variant: #d3cdeb;
+    --outline: #a9a0d4;
+    --outline-variant: #534b81;
+    --accent: #ff9988;
+    --sunshine: #ffce62;
+    --sunshine-soft: #352b57;
+    --ink: #ab9bf4;
+    --gold: var(--sunshine);
+    --shadow: #06071b;
 
-.geek-mode {
-    /* CRT scanline overlay */
-    &::after {
-        content: '';
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100%;
-        pointer-events: none;
-        z-index: 9999;
-        background: repeating-linear-gradient(
-            0deg,
-            rgba(0, 0, 0, 0.03) 0px,
-            rgba(0, 0, 0, 0.03) 1px,
-            transparent 1px,
-            transparent 3px
-        );
+    body {
+        background:
+            radial-gradient(circle at 12px 12px, #bbaeff87 1px, transparent 1.5px) 0 0 / 191px 173px,
+            radial-gradient(circle at 39px 24px, #ffdb872e 1px, transparent 1.5px) 0 0 / 79px 71px,
+            linear-gradient(#292650, transparent 55rem) top / 100% 55rem no-repeat;
     }
-    /* Neon text glow */
-    .neon-glow,
-    h1, h2, h3 {
-        text-shadow: 0 0 5px rgba(19, 255, 67, 0.3),
-            0 0 10px rgba(19, 255, 67, 0.15);
+
+    .glass-nav {
+        --primary: #72f5cd;
+        --color-primary: var(--primary);
+        --color-surface-container: #2a2850;
+        background: var(--night);
+        border-bottom: 2px solid var(--ink);
     }
-    /* Zero border-radius override */
-    *,
-    *::before,
-    *::after {
-        border-radius: 0 !important;
+
+    .nav-controls [aria-pressed=true] {
+        background: var(--surface-container);
+        outline: 1px solid var(--primary);
     }
-    /* Blinking cursor */
-    .blink-cursor::after {
-        content: '_';
-        animation: blink 1s step-end infinite;
+
+    .navigation li.menu-item.depth-0:is(.current-menu-item, :hover) > a {
+        text-decoration: none !important;
+        box-shadow: inset 0 -3px;
     }
-    /* Glitch hover effect */
-    .glitch-hover {
-        position: relative;
-        &:hover {
-            animation: glitch 0.3s ease-in-out;
+
+    .nativity {
+        border-bottom: 3px solid var(--sunshine);
+    }
+
+    .nativity-copy h1, .journal-heading h1, .journal-search h1, .home-title,
+    .home-journal h2:not(.home-title), .reading-title, .reading-page-title, .post-title {
+        font-family: var(--pixel-font) !important;
+        font-weight: 400 !important;
+        letter-spacing: 0;
+        line-height: 1 !important;
+        text-shadow: 3px 4px var(--shadow);
+        em {
+            font-style: normal;
         }
     }
-    /* Terminal-style code blocks */
-    pre, code {
-        background: #0a0e14 !important;
-        color: var(--color-dark-neon) !important;
-        border: 1px solid #1a2a1a !important;
-    }
-}
 
-@keyframes blink {
-    0%, 100% {
-        opacity: 1;
+    .home-title, .nativity-copy h1, .journal-heading h1 {
+        text-shadow: 0 .055em #744a94, .055em .11em var(--shadow);
     }
-    50% {
-        opacity: 0;
-    }
-}
 
-@keyframes glitch {
-    0% {
-        transform: translate(0);
+    .journal-button, .journal-browse summary, .pet-toggle, .journal-views,
+    .journal-views button, .topic-list, .reading-cover-image, .home-wave, .home-extras img {
+        border-radius: 3px;
     }
-    20% {
-        transform: translate(-2px, 2px);
-    }
-    40% {
-        transform: translate(-2px, -2px);
-    }
-    60% {
-        transform: translate(2px, 2px);
-    }
-    80% {
-        transform: translate(2px, -2px);
-    }
-    100% {
-        transform: translate(0);
-    }
-}
 
-/* Dark mode neon accents for geek mode */
-
-.geek-mode.dark {
-    a:not(.no-neon) {
-        color: var(--color-dark-neon);
-        transition: text-shadow 0.2s ease;
-        &:hover {
-            text-shadow: 0 0 5px rgba(19, 255, 67, 0.5),
-                0 0 15px rgba(19, 255, 67, 0.3);
+    .journal-button, .journal-browse summary, .pet-toggle {
+        box-shadow: 0 4px var(--shadow), inset 0 -3px #090a233d;
+        &:active {
+            transform: translateY(3px);
+            box-shadow: inset 0 3px #090a2359;
         }
     }
-}
 
-.geek-mode {
-    --sunshine: #13ff43;
-    --sunshine-soft: #25342b;
-    .home-photo {
-        transform: none;
+    .hello-dot {
+        border-radius: 0;
     }
-    .home-photo:before, .sunburst {
+
+    .home-photo-wrap::before, .sunburst {
         display: none;
     }
-}
 
-.geek-mode.dark .journal-button:not(.journal-button-secondary) {
-    color: var(--on-primary);
+    .home-photo, .home-streak, .reading-paper {
+        border-radius: 3px;
+        box-shadow: 6px 6px var(--shadow);
+    }
+
+    .home-photo {
+        transform: none;
+        padding: 2.4rem .5rem 0;
+        &::before {
+            content: 'fam.jpeg';
+            content: 'fam.jpeg' / '';
+            background: var(--ink);
+            color: var(--night);
+            font: 400 1.55rem/2rem var(--pixel-font);
+            opacity: 1;
+            inset: 0 0 auto;
+            padding-left: .75rem;
+            transform: none;
+            width: auto;
+            height: auto;
+        }
+    }
+
+    .photo-heart, .home-title .hello-period {
+        color: var(--accent);
+    }
+
+    .home-streak, .journal-heading:has(.journal-mascot) {
+        position: relative;
+        isolation: isolate;
+        overflow: hidden;
+        border: 2px solid var(--ink);
+        &::before {
+            content: '';
+            position: absolute;
+            z-index: -1;
+            inset: 0;
+            background: linear-gradient(90deg, #151631eb, #17163175), var(--ginger-night) center 72% / cover;
+            image-rendering: pixelated;
+        }
+    }
+
+    .home-streak dd {
+        font: 400 clamp(3rem, 5vw, 4.5rem)/1 var(--pixel-font);
+        text-shadow: 3px 3px var(--shadow);
+    }
+
+    .journal-heading:has(.journal-mascot) {
+        padding: 1rem 2rem;
+        .journal-mascot {
+            align-self: center;
+        }
+        @media (max-width: 540px) {
+            padding: .8rem;
+        }
+    }
+
+    .journal-roll, .journal-random svg {
+        color: var(--sunshine);
+    }
+
+    .journal-views [aria-pressed=true] {
+        background: var(--primary);
+    }
+
+    .journal-post-row {
+        --binding: #ffa08a;
+        &:nth-child(3n+2) {
+            --binding: #72ead2;
+        }
+        &:nth-child(3n) {
+            --binding: #ffd168;
+        }
+        &:nth-child(4n) {
+            --binding: #c1aeff;
+        }
+    }
+
+    .post-category, .post-read-link {
+        color: var(--binding, var(--primary));
+    }
+
+    .post-category::before {
+        clip-path: polygon(0 0, 40% 0, 40% 20%, 100% 20%, 100% 100%, 0 100%);
+        width: 1rem;
+        height: .8rem;
+    }
+
+    .post-tags, .post-meta time, .reading-meta, .reading-tags {
+        font-family: var(--font-label);
+    }
+
+    // The title bars sit outside the mosaic's cover and body tracks.
+    :not(.journal-list) > .journal-posts .journal-post {
+        position: relative;
+        border-radius: 3px;
+        border-color: var(--binding);
+        box-shadow: 5px 5px var(--shadow);
+        padding-top: 1.65rem;
+        &::before {
+            content: 'post-' attr(data-post-id) '.html';
+            content: 'post-' attr(data-post-id) '.html' / '';
+            position: absolute;
+            inset: 0 0 auto;
+            font: 400 1.25rem/1.65rem var(--pixel-font);
+            color: var(--night);
+            background: var(--binding);
+            padding-left: .75rem;
+        }
+        &::after {
+            content: '';
+            position: absolute;
+            top: .55rem;
+            right: .6rem;
+            width: 8px;
+            height: 8px;
+            background: var(--night);
+            box-shadow: -13px 0 var(--night), -26px 0 var(--night);
+        }
+        &:focus-within, &:hover {
+            box-shadow: 5px 5px var(--binding);
+        }
+    }
+
+    .journal-list .post-cover {
+        border: 2px solid var(--binding);
+        border-radius: 3px;
+    }
+
+    .journal-list .journal-post:is(:hover, :focus-within) .post-title a {
+        color: var(--binding);
+    }
+
+    .reading-paper {
+        border: 2px solid var(--ink);
+    }
+
+    .entry-content pre {
+        border: 1px solid var(--ink);
+        border-top-width: .6rem;
+        background: var(--shadow);
+    }
 }

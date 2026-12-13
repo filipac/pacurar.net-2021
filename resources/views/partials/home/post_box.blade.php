@@ -18,7 +18,7 @@
     $play = $slides ? add_query_arg(['wp-story-load-in-fullscreen' => 'true', 'wp-story-play-on-load' => 'true'], $permalink) : $permalink;
 @endphp
 <div @class(['journal-post-row', 'journal-note-row' => $isAside])>
-    <article @class(['journal-post', 'journal-post-note' => $isAside])>
+    <article data-post-id="{{ $wpPost->ID }}" @class(['journal-post', 'journal-post-note' => $isAside])>
         @unless($isAside)
             <a class="post-cover" href="{{ $play }}" aria-label="{{ $plainTitle }}">
                 @if($cover)

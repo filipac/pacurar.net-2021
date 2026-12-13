@@ -10,7 +10,7 @@
         </a>
 
         {{-- Center: Nav links (desktop) --}}
-        <div class="hidden md:block">
+        <div class="hidden lg:block">
             {!! wp_nav_menu([
                 'theme_location' => 'top_menu',
                 'container' => '',
@@ -22,8 +22,16 @@
         {{-- Right: Dark mode toggle + mobile menu --}}
         <div class="nav-controls flex items-center gap-3">
             @stack('header-language')
-            {{-- Geek mode toggle --}}
-            <button @click="geekMode = !geekMode; if(geekMode) { darkMode = true; localStorage.setItem('darkMode', 'true'); } localStorage.setItem('geekMode', geekMode)"
+            <button type="button" class="ginger-key" hidden aria-haspopup="dialog" aria-controls="ginger"
+                    aria-keyshortcuts="Control+k Meta+k" @click="mobileOpen = false"
+                    aria-label="{{ ICL_LANGUAGE_CODE === 'ro' ? 'Deschide comenzile lui Ginger' : 'Open Ginger’s commands' }}">
+                <span class="ginger-sprite" aria-hidden="true"></span>
+                <kbd></kbd>
+            </button>
+            {{-- The button, command menu and Konami code share a single toggle. --}}
+            <button type="button" @click="$dispatch('toggle-geek')"
+                    @toggle-geek.window="geekMode = !geekMode; if(geekMode) { darkMode = true; localStorage.setItem('darkMode', 'true'); } localStorage.setItem('geekMode', geekMode)"
+                    :aria-pressed="geekMode"
                     class="p-2 rounded-lg hover:bg-surface-container transition-colors"
                     :aria-label="geekMode ? 'Disable geek mode' : 'Enable geek mode'"
                     :title="geekMode ? 'Disable geek mode' : 'Enable geek mode'">
@@ -40,7 +48,7 @@
 
             {{-- Mobile menu button --}}
             <button @click="mobileOpen = !mobileOpen"
-                    class="md:hidden p-2 rounded-lg hover:bg-surface-container transition-colors"
+                    class="lg:hidden p-2 rounded-lg hover:bg-surface-container transition-colors"
                     aria-controls="mobile-navigation"
                     :aria-expanded="mobileOpen.toString()"
                     :aria-label="mobileOpen ? 'Close navigation menu' : 'Open navigation menu'">
@@ -58,7 +66,7 @@
          x-transition:leave="transition ease-in duration-150"
          x-transition:leave-start="opacity-100 translate-y-0"
          x-transition:leave-end="opacity-0 -translate-y-2"
-         class="md:hidden glass-nav border-t border-outline-variant">
+         class="lg:hidden glass-nav border-t border-outline-variant">
         <div class="px-4 py-4 max-w-7xl mx-auto">
             {!! wp_nav_menu([
                 'theme_location' => 'top_menu',

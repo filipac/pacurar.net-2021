@@ -1,63 +1,36 @@
-// Konami code -> Geek mode
-let pattern = [
-    "ArrowUp",
-    "ArrowUp",
-    "ArrowDown",
-    "ArrowDown",
-    "ArrowLeft",
-    "ArrowRight",
-    "ArrowLeft",
-    "ArrowRight",
-    "b",
-    "a"
-];
+import { initGinger } from './components/ginger';
+
+const ginger = initGinger();
+const pattern = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
 let current = 0;
 
-function toggleGeekMode() {
-    const html = document.documentElement;
-    const isGeek = html.classList.toggle('geek-mode');
-
-    // Also enable dark mode when activating geek mode
-    if (isGeek) {
-        html.classList.add('dark');
-        localStorage.setItem('darkMode', 'true');
-        // Update Alpine state if available
-        if (html._x_dataStack) {
-            html._x_dataStack[0].darkMode = true;
-            html._x_dataStack[0].geekMode = true;
-        }
-    } else {
-        if (html._x_dataStack) {
-            html._x_dataStack[0].geekMode = false;
-        }
-    }
-
-    localStorage.setItem('geekMode', isGeek ? 'true' : 'false');
-}
-
-document.addEventListener("keydown", function (event) {
-    if (pattern.indexOf(event.key) < 0 || event.key !== pattern[current]) {
+document.addEventListener('keydown', event => {
+    if (event.defaultPrevented || event.isComposing || event.repeat) return;
+    if (document.querySelector('dialog[open]') || event.target.isContentEditable ||
+        event.target.closest?.('input, textarea, select, [role="textbox"]')) {
         current = 0;
         return;
     }
-    current++;
-    if (pattern.length === current) {
+
+    if (event.ctrlKey || event.metaKey) {
+        if (event.key.toLowerCase() === 'k' && !event.altKey && !event.shiftKey && ginger) {
+            event.preventDefault();
+            ginger.open();
+        } else if (event.shiftKey && event.code === 'Slash') {
+            event.preventDefault();
+            window.location.href = '/random';
+        }
+        return;
+    }
+
+    if (event.altKey) return;
+    const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
+    current = key === pattern[current] ? current + 1 : Number(key === pattern[0]);
+    const exit = key === 'Escape' && document.documentElement.classList.contains('geek-mode') &&
+        !document.querySelector('[aria-controls="mobile-navigation"][aria-expanded="true"], .journal-topics[open]');
+
+    if (current === pattern.length || exit) {
         current = 0;
-        toggleGeekMode();
-    }
-}, false);
-
-// Escape to exit geek mode
-document.addEventListener("keydown", function (e) {
-    if (e.key === "Escape" && document.documentElement.classList.contains('geek-mode')) {
-        toggleGeekMode();
-    }
-});
-
-// Ctrl/Cmd + Shift + R -> random post
-document.addEventListener("keydown", function (e) {
-    if ((e.ctrlKey || e.metaKey) && e.shiftKey && e.key === "/") {
-        e.preventDefault();
-        window.location.href = "/random";
+        window.dispatchEvent(new Event('toggle-geek'));
     }
 });

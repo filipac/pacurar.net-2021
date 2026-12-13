@@ -31,18 +31,19 @@
             ],
         ];
 
-        let last = '';
+        let previousOpening = '';
         try {
-            last = sessionStorage.getItem('journalOpening');
+            previousOpening = sessionStorage.getItem('journalOpening');
         } catch { /* Storage is optional. */ }
 
         const group = [];
-        let opening = true;
+        let opening, last;
         function place() {
             if (!group.length) return;
             const options = patterns[group.length].filter(pattern => pattern !== last);
             last = options[Math.floor(Math.random() * options.length)];
             if (opening) {
+                previousOpening = last;
                 try {
                     sessionStorage.setItem('journalOpening', last);
                 } catch { /* Still shuffle in private browsing. */ }
@@ -54,15 +55,21 @@
             group.length = 0;
         }
 
-        for (const card of grid.children) {
-            if (card.matches('.journal-post-row:not(.journal-note-row)')) {
-                group.push(card);
-                if (group.length === 3) place();
-            } else {
-                place();
+        function shuffle() {
+            opening = true;
+            last = previousOpening;
+            for (const card of grid.children) {
+                if (card.matches('.journal-post-row:not(.journal-note-row)')) {
+                    group.push(card);
+                    if (group.length === 3) place();
+                } else {
+                    place();
+                }
             }
+            place();
         }
-        place();
+        shuffle();
+        window.addEventListener('roll-grid', shuffle);
         grid.classList.add('journal-mosaic');
     })();
 </script>

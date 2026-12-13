@@ -69,6 +69,7 @@
     $isPs = strpos($browser, 'Chrome-Lighthouse') !== false;
 @endphp
 @if(!$isPs)
+    @include('partials.ginger')
     @vite(['resources/js/app.js'])
     @stack('scripts')
 @endif

@@ -48,7 +48,7 @@
     ]
   },
   "resources/js/app.js": {
-    "file": "assets/app-D6CPculc.js",
+    "file": "assets/app-CRm35-mB.js",
     "name": "app",
     "src": "resources/js/app.js",
     "isEntry": true
@@ -98,12 +98,12 @@
     ]
   },
   "resources/sass/app.scss": {
-    "file": "assets/app-LS1xb-Be.css",
+    "file": "assets/app-DXPx0YPG.css",
     "src": "resources/sass/app.scss",
     "isEntry": true
   },
   "resources/sass/tailwind.css": {
-    "file": "assets/tailwind--q8-bZDT.css",
+    "file": "assets/tailwind-DIs7IztB.css",
     "src": "resources/sass/tailwind.css",
     "isEntry": true
   }

@@ -97,8 +97,36 @@
     }
 }
 
-.journal-views {
+.journal-layouts {
+    display: flex;
+    align-items: center;
     margin-left: auto;
+    gap: .45rem;
+}
+
+.journal-roll {
+    display: grid;
+    place-items: center;
+    width: 2.5rem;
+    height: 2.75rem;
+    &:hover, &:focus-visible {
+        color: var(--primary);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+        svg {
+            transition: transform .24s;
+        }
+        &:hover svg {
+            transform: rotate(15deg);
+        }
+        &:active svg {
+            transform: rotate(-90deg);
+            transition: none;
+        }
+    }
+}
+
+.journal-views {
     background: var(--surface-container);
     border-radius: 2rem;
     padding: .2rem;
@@ -126,8 +154,15 @@
             padding: .45rem .65rem;
         }
     }
-    .journal-random svg {
-        display: none;
+    .journal-random span {
+        @apply sr-only;
+    }
+    .journal-random {
+        justify-content: center;
+        width: 2.25rem;
+    }
+    .journal-layouts {
+        gap: 0;
     }
     .journal-views button {
         width: 2.15rem;
