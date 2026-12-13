@@ -13,6 +13,7 @@
         @includeWhen($isChristmas, 'partials.home.christmas')
         <div class="home-journal max-w-7xl mx-auto px-4 md:px-8">
             @include('partials.home.intro')
+            @include('partials.home.lab')
             @include('partials.home.about', ['ro' => ICL_LANGUAGE_CODE === 'ro'])
         </div>
     </x-slot>
