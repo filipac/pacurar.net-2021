@@ -1,5 +1,3 @@
-<x-layouts.search>
-    <x-slot name="belowContent">
-        @include('partials.search_bar')
-    </x-slot>
-</x-layouts.search>
+<x-layouts.master>
+    @include('partials.search_bar')
+</x-layouts.master>

@@ -1,23 +1,19 @@
 <x-layouts.master>
-    @if($isChristmas)
-        @push('header-language')
-            <div class="christmas-language">
-                @php(do_action('wpml_add_language_selector'))
-            </div>
-        @endpush
-    @else
+    @push('header-language')
+        <div class="site-language">
+            @php(do_action('wpml_add_language_selector'))
+        </div>
+    @endpush
+    @unless($isChristmas)
         @push('head')
-            <link rel="preload" as="image" href="{{get_stylesheet_directory_uri().'/resources/fam.jpeg'}}" fetchpriority="high">
+            <link rel="preload" as="image" href="{{ get_stylesheet_directory_uri() }}/resources/fam.jpeg" fetchpriority="high">
         @endpush
-    @endif
+    @endunless
     <x-slot name="belowContent">
-        @if($isChristmas)
-            @include('partials.home.christmas')
-        @else
-            <div class="home-language flex items-center justify-end max-w-7xl mx-auto px-4 md:px-8 pt-6">
-                @php(do_action('wpml_add_language_selector'))
-            </div>
-        @endif
-        @include(ICL_LANGUAGE_CODE == 'ro' ? 'generic.home_ro' : 'generic.home_en')
+        @includeWhen($isChristmas, 'partials.home.christmas')
+        <div class="home-journal max-w-7xl mx-auto px-4 md:px-8">
+            @include('partials.home.intro')
+            @include('partials.home.about', ['ro' => ICL_LANGUAGE_CODE === 'ro'])
+        </div>
     </x-slot>
 </x-layouts.master>

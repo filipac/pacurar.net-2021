@@ -21,7 +21,13 @@ a:not(.underline) {
 }
 
 html {
+    --journal-font: 'Fraunces', Georgia, serif;
+    --ink: #172f3c;
     scroll-padding-top: 7rem;
+}
+
+html.dark {
+    --ink: #587184;
 }
 
 body {

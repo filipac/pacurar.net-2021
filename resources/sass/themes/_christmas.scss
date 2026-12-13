@@ -2,8 +2,7 @@
     --night: #06152b;
     --gold: #ffcd56;
     --paper: #fff9eb;
-    --festive-serif: 'Fraunces', Georgia, serif;
-    --font-headline: var(--festive-serif);
+    --font-headline: var(--journal-font);
 
     &:not(.dark) {
         --surface: #fcf8ef;
@@ -51,32 +50,8 @@
         border-bottom: 1px solid #f7d08645;
     }
 
-    .site-brand {
-        font: 650 1.5rem/1 var(--festive-serif);
-        letter-spacing: -.035em;
-        white-space: nowrap;
-    }
-
-    .navigation li.menu-item.depth-0 > a {
-        font-family: var(--font-body);
-        text-transform: none;
-        font-size: .9rem;
-        letter-spacing: 0;
-        &::after {
-            height: 1px;
-        }
-    }
-
-    .navigation li.current-menu-item > a {
-        color: var(--gold);
-    }
-
     .home-title {
         font-size: clamp(3.5rem, 6vw, 5rem) !important;
-    }
-
-    .home-section-title {
-        font: 650 1.5rem/1.1 var(--festive-serif);
     }
 
     .christmas-holly {
@@ -90,22 +65,19 @@
     }
 
     .reading-paper .christmas-holly {
-        width: clamp(3.5rem, 10vw, 7.5rem);
+        right: 0;
+        width: clamp(3.5rem, 10vw, 6rem);
         top: 0;
         transform: translateY(-55%);
     }
 
-    .reading-paper .entry-content :is(h2, h3) {
-        font-family: var(--festive-serif);
-        letter-spacing: -.015em;
+    .reading-paper-with-cover .christmas-holly {
+        top: -1.5rem;
+        transform: translateY(-45%);
     }
 
     .home-photo::before {
         background: repeating-linear-gradient(45deg, #ab253a 0 8px, #fff4d8 8px 16px);
-    }
-
-    .journal-heading::after {
-        content: '✦';
     }
 
     .site-footer::before {
@@ -116,30 +88,6 @@
 .bethlehem-star {
     color: var(--gold);
     width: 2.5rem;
-}
-
-.christmas-language {
-    flex-shrink: 0;
-    border-right: 1px solid #f7d08645;
-    padding-right: .75rem;
-
-    .wpml-ls {
-        padding: 0;
-        border: 0;
-        background: transparent;
-        a {
-            color: var(--paper);
-            font-size: .8rem;
-            padding: .5rem;
-            background: transparent;
-            &:hover {
-                color: var(--gold);
-            }
-        }
-        .wpml-ls-display, .wpml-ls-current-language {
-            display: none;
-        }
-    }
 }
 
 .nativity {
@@ -194,7 +142,7 @@
     text-shadow: 0 1px 8px #06152b;
 
     h1 {
-        font: 650 clamp(2.25rem, 5vw, 7rem)/1.1 var(--festive-serif) !important;
+        font: 650 clamp(2.25rem, 5vw, 7rem)/1.1 var(--journal-font) !important;
         letter-spacing: -.045em;
         margin: 1rem 0 1.25rem;
     }
@@ -242,13 +190,13 @@
         margin: auto;
         max-width: 32em;
         text-wrap: balance;
-        font: italic 650 clamp(1.15rem, 2vw, 1.55rem)/1.25 var(--festive-serif);
+        font: italic 650 clamp(1.15rem, 2vw, 1.55rem)/1.25 var(--journal-font);
     }
 }
 
 .nativity-copy figcaption, .christmas-blessing figcaption {
     color: var(--gold);
-    font: 650 1rem/1.25 var(--festive-serif);
+    font: 650 1rem/1.25 var(--journal-font);
     margin-top: 1rem;
 }
 
@@ -287,48 +235,15 @@
     }
 
     .journal-heading {
-        border: none;
-        h1 {
-            max-width: none;
-            margin: 0;
-        }
-        &::after {
-            display: none;
-        }
-    }
-
-    .eyebrow {
         justify-content: center;
-        color: var(--gold);
-    }
-}
+        border: none;
+        margin: 0;
+        padding: 1.5rem 0;
 
-@media (max-width: 1023px) {
-    .christmas-language .wpml-ls-native {
-        @apply sr-only;
-    }
-
-    .christmas .navigation li.menu-item.depth-0 > a {
-        font-size: .8rem;
-    }
-
-    .christmas .site-brand {
-        font-size: 1.2rem;
-    }
-
-    // Match the layer used by the theme's important Tailwind utilities.
-    @layer utilities {
-        .christmas .navigation {
-            gap: 1rem !important;
+        p {
+            color: var(--gold);
+            margin: .75rem 0 0;
         }
-
-        .christmas .nav-controls {
-            gap: .25rem !important;
-        }
-    }
-
-    .christmas-language {
-        padding-right: .25rem;
     }
 }
 
@@ -364,20 +279,5 @@
 
     .nativity-journal .nativity-copy {
         padding-block: 0;
-    }
-}
-
-@media (max-width: 389px) {
-    @layer utilities {
-        .christmas .glass-nav nav {
-            padding-inline: .5rem !important;
-        }
-    }
-
-    .christmas .site-brand {
-        font-size: 1.05rem;
-        .bethlehem-star {
-            width: 1.4rem;
-        }
     }
 }

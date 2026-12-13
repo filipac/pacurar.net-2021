@@ -30,7 +30,8 @@ class Controller extends BaseController
         }
 
         if ($posts->count() > 1) {
-            $rand = rand(0, $posts->count() - 1);
+            // Let readers see the opening row before a music or audio break.
+            $rand = rand(min(3, $posts->count() - 1), $posts->count() - 1);
             $new = [];
             $newModels = [];
             foreach ($posts as $idx => $post) {

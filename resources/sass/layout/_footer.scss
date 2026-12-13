@@ -31,17 +31,27 @@
     }
 }
 
-/* Footer widgets grid */
+/* Balance widgets of different heights without splitting a widget across columns. */
 
 .footer-widgets {
+    columns: 20rem 3;
+    column-gap: 2rem;
     .widget {
+        min-width: 0;
+        break-inside: avoid;
+        padding-bottom: 2rem;
+        overflow-wrap: anywhere;
+        &:has(.widget-inner:empty) {
+            display: none;
+        }
+
         .widget-title, h2 {
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.6875rem;
-            text-transform: uppercase;
-            letter-spacing: 0.1em;
-            color: var(--color-on-surface-variant);
-            margin-bottom: 0.75rem;
+            font: 650 1.55rem/1.2 var(--journal-font) !important;
+            letter-spacing: -.03em;
+            color: var(--on-surface);
+            margin-bottom: 1rem;
+            padding-bottom: .6rem;
+            border-bottom: 1px dashed var(--outline-variant);
         }
         .widget-inner, .wp-widget-group__inner-blocks {
             &:not(.no-padding) {
@@ -70,13 +80,6 @@
                     }
                 }
             }
-            .tag-cloud-link {
-                cursor: pointer !important;
-                transition: color 0.2s ease;
-                &:hover {
-                    color: var(--color-primary);
-                }
-            }
         }
     }
     .widget_top-posts {
@@ -100,11 +103,39 @@
     background: linear-gradient(to right, var(--primary) 0 30%, var(--sunshine) 30% 65%, var(--outline-variant) 65%);
 }
 
-.footer-widgets .widget {
-    min-width: 0;
+.footer-widgets .wp-block-tag-cloud {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .45rem;
+    a.tag-cloud-link {
+        margin: 0;
+        padding: .3rem .7rem;
+        border: 1px solid var(--outline-variant);
+        border-radius: 2rem;
+        font-size: .9rem !important;
+        overflow-wrap: anywhere;
+        &:hover {
+            background: var(--sunshine-soft);
+        }
+    }
 }
 
-.footer-widgets .widget-title, .footer-widgets .widget h2 {
-    padding-bottom: 0.65rem;
-    border-bottom: 1px solid var(--outline-variant);
+.footer-credits {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    border-top: 2px solid var(--ink);
+    padding-top: 2rem;
+    color: var(--on-surface-variant);
+    font-size: .9rem;
+    line-height: 1.8;
+    a {
+        color: var(--on-surface);
+        font-weight: 600;
+        &:hover {
+            color: var(--primary);
+        }
+    }
 }

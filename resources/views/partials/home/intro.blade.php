@@ -8,7 +8,7 @@
             <span class="hello-dot" aria-hidden="true"></span>
             {{ $isRomanian ? 'Un colț de internet, al meu.' : 'A little corner of the internet, mine.' }}
         </p>
-        <{{ $heading }} id="home-title" class="home-title font-headline font-bold tracking-tight">
+        <{{ $heading }} id="home-title" class="home-title">
             {{ $isRomanian ? 'Salutare' : 'Hello there' }}<span class="hello-period">.</span>
         </{{ $heading }}>
         <p class="home-intro-text mt-6 text-lg md:text-xl leading-relaxed">
@@ -23,7 +23,7 @@
         <div class="flex flex-wrap gap-3 mt-8">
             @unless($isChristmas)
                 <a href="/blog" class="journal-button">
-                    {{ $isRomanian ? 'Citește blog-ul' : 'Read the blog' }}
+                    {{ $isRomanian ? 'Citește blogul' : 'Read the blog' }}
                     <span class="material-symbols-outlined" aria-hidden="true">arrow_forward</span>
                 </a>
             @endunless
@@ -32,7 +32,7 @@
                 <span class="material-symbols-outlined" aria-hidden="true">mail</span>
             </a>
         </div>
-        <p class="home-footnote mt-8 font-label text-xs">
+        <p class="home-footnote mt-6">
             {{ $isRomanian ? 'Viață, cod și alte întâmplări.' : 'Life, code, and everything in between.' }}
         </p>
     </div>

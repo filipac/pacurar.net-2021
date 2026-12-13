@@ -1,37 +1,3 @@
-.navigation {
-    li.menu-item.depth-0 {
-        >a {
-            @apply m-1;
-            font-family: 'JetBrains Mono', monospace;
-            font-size: 0.75rem;
-            font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            color: var(--color-on-surface);
-            position: relative;
-            display: inline-block;
-            transition: color 0.2s ease;
-            padding: 0.25rem 0;
-            &:after {
-                content: '';
-                position: absolute;
-                bottom: 0;
-                left: 0;
-                width: 0;
-                height: 2px;
-                background: var(--color-primary);
-                transition: width 0.3s ease;
-            }
-            &:hover {
-                color: var(--color-primary);
-                &:after {
-                    width: 100%;
-                }
-            }
-        }
-    }
-}
-
 /* WP admin bar offset */
 
 body.admin-bar header.fixed {
@@ -44,40 +10,37 @@ body.admin-bar header.fixed {
     }
 }
 
-/* Glass navigation effect */
-
 .glass-nav {
-    background: rgba(243, 250, 255, 0.7);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    border-bottom: 1px solid var(--color-outline-variant);
+    background: var(--surface-container-low);
+    border-bottom: 1px solid var(--outline-variant);
 }
 
-.dark .glass-nav {
-    background: rgba(16, 20, 26, 0.8);
-    border-bottom-color: var(--color-dark-outline);
-}
-
-.glass-nav {
-    background: rgba(252, 248, 241, 0.94);
-    border-bottom-color: var(--outline-variant);
-}
-
-.dark .glass-nav {
-    background: rgba(28, 36, 35, 0.94);
-    border-bottom-color: var(--outline-variant);
-}
-
-.navigation li.menu-item.depth-0 > a {
-    &:after {
-        background: var(--primary);
-        height: 3px;
-        border-radius: 3px;
+.site-brand {
+    color: inherit;
+    svg {
+        display: block;
+        width: clamp(9rem, 19vw, 12.5rem);
+        min-width: 0 !important;
     }
 }
 
-.navigation li.current-menu-item > a:after {
-    width: 100%;
+:is(.dark, .christmas) .site-brand image {
+    filter: drop-shadow(0 0 7px #fff9eb);
+}
+
+.navigation li.menu-item.depth-0 > a {
+    display: inline-block;
+    padding: .65rem .25rem;
+    color: var(--color-on-surface);
+    font-size: .92rem;
+    font-weight: 600;
+}
+
+.navigation li.menu-item.depth-0:is(.current-menu-item, :hover) > a {
+    color: var(--primary);
+    text-decoration: underline wavy !important;
+    text-decoration-thickness: 1.5px !important;
+    text-underline-offset: .5rem;
 }
 
 #mobile-navigation a {
@@ -91,9 +54,63 @@ body.admin-bar header.fixed {
     color: var(--primary);
 }
 
-@media (max-width: 374px) {
-    .site-brand span svg {
-        min-width: 150px !important;
-        max-width: 150px !important;
+.site-language {
+    flex-shrink: 0;
+    border-right: 1px solid currentColor;
+    padding-right: .75rem;
+
+    .wpml-ls {
+        padding: 0;
+        border: 0;
+        background: transparent;
+        a {
+            color: var(--color-on-surface);
+            font-size: .8rem;
+            padding: .5rem;
+            background: transparent;
+            &:hover {
+                color: var(--primary);
+            }
+        }
+        .wpml-ls-display, .wpml-ls-current-language {
+            display: none;
+        }
+    }
+}
+
+@media (max-width: 1023px) {
+    .site-language .wpml-ls-native {
+        @apply sr-only;
+    }
+
+    header .navigation li.menu-item.depth-0 > a {
+        font-size: .8rem;
+    }
+
+    // Match the layer used by the theme's important Tailwind utilities.
+    @layer utilities {
+        header .navigation {
+            gap: 1rem !important;
+        }
+
+        header .nav-controls {
+            gap: .25rem !important;
+        }
+    }
+
+    .site-language {
+        padding-right: .25rem;
+    }
+}
+
+@media (max-width: 389px) {
+    @layer utilities {
+        .glass-nav nav {
+            padding-inline: .5rem !important;
+        }
+    }
+
+    .site-brand svg {
+        width: 42vw;
     }
 }

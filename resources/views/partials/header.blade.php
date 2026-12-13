@@ -5,16 +5,9 @@
 >
     <nav class="flex justify-between items-center px-4 md:px-8 h-20 max-w-7xl mx-auto">
         {{-- Left: Brand --}}
-        <div class="flex items-center gap-3">
-            <a href="{{ get_bloginfo('url') }}" class="site-brand flex items-center gap-2 no-neon" aria-label="{{ get_bloginfo('name') }}">
-                @if($isChristmas)
-                    @include('partials.star')
-                    Filip Pacurar
-                @else
-                    <span style="max-width: 180px;" aria-hidden="true">@include('partials.logo')</span>
-                @endif
-            </a>
-        </div>
+        <a href="{{ get_bloginfo('url') }}" class="site-brand no-neon" aria-label="{{ get_bloginfo('name') }}">
+            <span aria-hidden="true">@include('partials.logo')</span>
+        </a>
 
         {{-- Center: Nav links (desktop) --}}
         <div class="hidden md:block">
