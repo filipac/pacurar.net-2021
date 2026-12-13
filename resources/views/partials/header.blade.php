@@ -7,7 +7,12 @@
         {{-- Left: Brand --}}
         <div class="flex items-center gap-3">
             <a href="{{ get_bloginfo('url') }}" class="site-brand flex items-center gap-2 no-neon" aria-label="{{ get_bloginfo('name') }}">
-                <span style="max-width: 180px;" aria-hidden="true">@include('partials.logo')</span>
+                @if($isChristmas)
+                    @include('partials.star')
+                    Filip Pacurar
+                @else
+                    <span style="max-width: 180px;" aria-hidden="true">@include('partials.logo')</span>
+                @endif
             </a>
         </div>
 
@@ -22,7 +27,8 @@
         </div>
 
         {{-- Right: Dark mode toggle + mobile menu --}}
-        <div class="flex items-center gap-3">
+        <div class="nav-controls flex items-center gap-3">
+            @stack('header-language')
             {{-- Geek mode toggle --}}
             <button @click="geekMode = !geekMode; if(geekMode) { darkMode = true; localStorage.setItem('darkMode', 'true'); } localStorage.setItem('geekMode', geekMode)"
                     class="p-2 rounded-lg hover:bg-surface-container transition-colors"

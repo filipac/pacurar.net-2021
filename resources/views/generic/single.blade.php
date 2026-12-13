@@ -91,6 +91,7 @@
                 @endif
 
                 <div class="reading-paper {{ $showThumbnail && !$isPortraitThumbnail ? 'reading-paper-with-cover' : '' }}">
+                    @includeWhen($isChristmas, 'partials.holly')
                     <div class="entry-content prose dark:prose-invert prose-lg max-w-none"
                          @if($xdata) x-data='{{ $xdata }}' @endif>
                         {!! the_content() !!}

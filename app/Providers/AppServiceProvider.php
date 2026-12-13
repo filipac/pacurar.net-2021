@@ -470,17 +470,9 @@ class AppServiceProvider extends ServiceProvider
 
     public function shareViewData(): void
     {
-        add_filter('template_include', function ($template) {
-
-            // Share global view data
-            // view()->share('data_name', 'data');
-
-            // Sharing data with specific view
-            // view()->composer(['components.sidebar'], 'App\Http\ViewComposers\SidebarComposer');
-
-            return $template;
-        });
-
+        // December 1 through Epiphany, in the site's timezone.
+        $monthDay = (int) wp_date('md');
+        view()->share('isChristmas', $monthDay >= 1201 || $monthDay <= 106);
 
         add_filter('the_content', function ($content) {
             if (is_single()) {

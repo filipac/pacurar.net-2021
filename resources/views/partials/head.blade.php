@@ -1,6 +1,11 @@
 <head>
     <title>{{$attributes->get('title', view('partials.title'))}}</title>
-    <meta name="theme-color" content="#fcf8f1">
+    <meta name="theme-color" content="{{ $isChristmas ? '#06152b' : '#fcf8f1' }}">
+    @if($isChristmas)
+        @php($christmasFont = 'https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&display=swap')
+        <link rel="preload" href="{{ $christmasFont }}" as="style" onload="this.onload=null;this.rel='stylesheet'">
+        <noscript><link rel="stylesheet" href="{{ $christmasFont }}"></noscript>
+    @endif
     <script>
         (function() {
             var stored = localStorage.getItem('darkMode');

@@ -1,5 +1,14 @@
 {{-- Footer section --}}
 <footer class="site-footer mt-auto border-t border-outline-variant" style="background: var(--color-surface-container-low);">
+    @if($isChristmas)
+        <figure class="christmas-blessing">
+            @include('partials.star')
+            <blockquote>
+                {{ ICL_LANGUAGE_CODE == 'ro' ? '„Slavă lui Dumnezeu în locurile preaînalte și pace pe pământ între oamenii plăcuți Lui.”' : '“Glory to God in the highest, and on earth peace, good will toward men.”' }}
+            </blockquote>
+            <figcaption>{{ ICL_LANGUAGE_CODE == 'ro' ? 'Luca' : 'Luke' }} 2:14</figcaption>
+        </figure>
+    @endif
     <div class="max-w-7xl mx-auto px-4 md:px-8 py-12">
         {{-- Widget grid --}}
         @if(is_active_sidebar('nice_sidebar'))
