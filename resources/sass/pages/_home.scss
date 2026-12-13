@@ -342,3 +342,12 @@
         translate: 0 0;
     }
 }
+
+.family-heart {
+    position: absolute;
+    z-index: 2;
+    font-size: 2rem;
+    line-height: 1;
+    text-shadow: 2px 3px #251945;
+    pointer-events: none;
+}

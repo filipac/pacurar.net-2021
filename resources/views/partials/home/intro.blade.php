@@ -48,7 +48,7 @@
                  width="768" height="504" fetchpriority="{{ $isChristmas ? 'auto' : 'high' }}" decoding="async">
             <figcaption class="flex items-center justify-between gap-3">
                 <span>{{ $isRomanian ? 'Noi, departe de tastatură.' : 'Us, away from the keyboard.' }}</span>
-                <span class="photo-heart" aria-hidden="true">♡</span>
+                <button type="button" class="photo-heart" aria-label="{{ $isRomanian ? 'Trimite o inimă' : 'Send a heart' }}">♡</button>
             </figcaption>
         </figure>
     </div>

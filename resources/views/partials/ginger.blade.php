@@ -19,20 +19,25 @@
                 </button>
                 <output class="ginger-response"></output>
             </div>
-            <form role="search" class="ginger-prompt" action="{{ home_url('/') }}">
+            <form role="search" class="ginger-prompt" data-endpoint="{{ wp_make_link_relative(rest_url('filipac/v1/search')) }}" action="{{ home_url('/') }}">
                 <span aria-hidden="true">&gt;_</span>
-                <input type="text" name="s" aria-label="{{ $search }}" spellcheck="false" autocomplete="off"
+                <input type="text" name="s" aria-controls="ginger-commands" aria-label="{{ $search }}" spellcheck="false" autocomplete="off"
                        placeholder="{{ $ro ? 'Comandă sau căutare…' : 'Command or search…' }}">
                 <button type="submit" aria-label="{{ $search }}">↵</button>
             </form>
-            <div class="ginger-actions">
+            <div class="ginger-groups" role="group" aria-label="{{ $ro ? 'Grupuri' : 'Command groups' }}">
+                <button type="button" data-group="main" aria-pressed="true">{{ $ro ? 'Comenzi' : 'Shortcuts' }}</button>
+                <button type="button" data-group="family" aria-pressed="false">{{ $ro ? 'Familie' : 'Family' }}</button>
+                <button type="button" data-group="health" aria-pressed="false">{{ $ro ? 'Sănătate' : 'Health' }}</button>
+            </div>
+            <div class="ginger-actions" id="ginger-commands">
                 <button type="button" data-command="play">
                     <span class="ginger-star" aria-hidden="true"></span>
                     {{ $play }} <kbd>play</kbd>
                 </button>
                 <a href="{{ home_url('/random') }}" data-command="random">
-                    <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="#ff9d91" fill-rule="evenodd" d="M2 1h12v1h1v12h-1v1H2v-1H1V2h1zm1 2v3h3V3zm7 7v3h3v-3zM7 7v2h2V7z"/></svg>
-                    {{ $ro ? 'Un articol la întâmplare' : 'Random post' }} <kbd>random</kbd>
+                    <span class="ginger-ship" aria-hidden="true"></span>
+                    {{ $ro ? 'Teleportează-mă la un articol aleatoriu' : 'Teleport to random post' }} <kbd>random</kbd>
                 </a>
                 <button type="button" data-command="geek">
                     <svg viewBox="0 0 16 16" fill="none" stroke="#6ce6d0" stroke-width="2" aria-hidden="true"><path d="M1 1h14v14H1zM4 5l3 3-3 3m4 0h4"/></svg>
@@ -47,9 +52,12 @@
                     <svg viewBox="0 0 16 16" fill="#cdadff" aria-hidden="true"><path fill-rule="evenodd" d="M2 1h9v2h3v12H2zm2 4v1h7V5zm0 3v1h8V8zm0 3v1h5v-1z"/></svg>
                     {{ $ro ? 'Citește blogul' : 'Read the blog' }} <kbd>blog</kbd>
                 </a>
+                <div class="ginger-tools" data-health="{{ home_url('/'.config('health.archive_slug').'/') }}"></div>
+                <div class="ginger-status" role="status"></div>
+                <div class="ginger-results"></div>
                 <button type="button" hidden data-command="search">
                     <svg viewBox="0 0 16 16" stroke="#b6ceff" fill="none" stroke-width="2" aria-hidden="true"><circle cx="6" cy="6" r="5"/><path d="m10 10 5 5"/></svg>
-                    {{ $search }} <kbd>↵</kbd>
+                    {{ $ro ? 'Vezi toate rezultatele' : 'All search results' }} <kbd>↵</kbd>
                 </button>
             </div>
             <div class="ginger-help"><span>↑ ↓ {{ $ro ? 'alege' : 'choose' }}</span><span>↵ {{ $ro ? 'deschide' : 'run' }}</span><span>esc {{ $ro ? 'închide' : 'close' }}</span></div>
@@ -74,4 +82,9 @@
             </div>
         </section>
     </div>
+</dialog>
+
+<dialog id="teleport" aria-labelledby="teleport-title">
+    <span class="ginger-ship" aria-hidden="true"></span>
+    <p id="teleport-title">{{ $ro ? 'În drum spre un articol…' : 'Flying to a random post…' }}</p>
 </dialog>

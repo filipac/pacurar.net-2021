@@ -228,3 +228,44 @@ html.dark.geek-mode {
         background: var(--shadow);
     }
 }
+
+// A single-page visit to the dial-up era. Type 1995 again to return.
+html.dial-up {
+    body {
+        background: #008080;
+    }
+    main {
+        color: #0b1340;
+        background: #dfdfde;
+        margin: 0 auto;
+        width: min(100%, 64rem);
+        border: 5px outset #ddd;
+        font-family: 'Times New Roman', serif;
+        --on-surface: #0b1340;
+        --surface: #dfdfde;
+        --surface-container: #d3d3d3;
+        --surface-container-low: #f9f9ee;
+        --on-surface-variant: #273551;
+        --ink: #686868;
+        --primary: #0000a2;
+        --on-primary: white;
+        --journal-font: 'Times New Roman', serif;
+        &::before {
+            content: '★   Filip Pacurar   •   World Wide Web   •   800 × 600   ★';
+            display: block;
+            padding: .6rem;
+            background: #000083;
+            font: bold .9rem monospace;
+            color: #fff;
+            text-align: center;
+        }
+    }
+    main .journal-post, .home-photo, main .journal-button {
+        border: 4px outset #ddd;
+        border-radius: 0;
+        box-shadow: none;
+    }
+    .site-footer {
+        border-top: 6px ridge #eee;
+    }
+}

@@ -353,3 +353,224 @@ html:has(#ginger[open]) {
         padding-block: .2rem;
     }
 }
+
+// Keep the prompt visible while paging through tools or matching posts.
+.ginger-actions {
+    max-height: min(38dvh, 20rem);
+    overflow: auto;
+    overscroll-behavior: contain;
+    scrollbar-color: #8873c6 var(--ink);
+    scrollbar-width: thin;
+    [data-command=post] {
+        span {
+            overflow: hidden;
+            display: -webkit-box;
+            -webkit-box-orient: vertical;
+            -webkit-line-clamp: 2;
+            overflow-wrap: anywhere;
+        }
+        time {
+            margin-left: auto;
+            white-space: nowrap;
+            font: .78rem monospace;
+            color: #d7cdf8;
+        }
+    }
+}
+
+.ginger-symbol {
+    text-align: center;
+    width: 1.3rem;
+    color: #ffa47c;
+    font: 1.25rem/1 monospace;
+}
+
+.ginger-tools [data-command]:nth-child(even) .ginger-symbol {
+    color: var(--mint);
+}
+
+.ginger-status:not(:empty) {
+    padding: .6rem .8rem;
+    color: var(--mint);
+    font: .82rem/1.35 monospace;
+}
+
+.ginger-menu.is-typing {
+    .ginger-scene {
+        display: none;
+    }
+    .ginger-actions {
+        max-height: min(54dvh, 26rem);
+    }
+}
+
+@media (max-height: 740px) {
+    .ginger-menu .ginger-scene {
+        height: min(21dvh, 29vw);
+    }
+}
+@media (max-height: 510px) {
+    .ginger-menu .ginger-scene {
+        display: none;
+    }
+}
+
+#ginger.sudo .ginger-pet .ginger-sprite {
+    background-image: url('/wp-content/themes/pacurar2020/resources/ginger/toast.png');
+}
+
+.dvd-screen {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    cursor: pointer;
+    background: #070811;
+    overflow: hidden;
+    padding: 0;
+    border: 0;
+    .ginger-sprite {
+        width: min(10rem, 26vw);
+        &::after {
+            content: 'DVD';
+            display: block;
+            color: #ffd879;
+            font: italic 2.5rem/1 var(--pixel-font);
+            text-align: right;
+        }
+    }
+}
+
+.ginger-ship {
+    width: 1.3rem;
+    height: 1.8rem;
+    flex-shrink: 0;
+    background: url('/wp-content/themes/pacurar2020/resources/ginger/ship.png') center / contain no-repeat;
+    image-rendering: pixelated;
+}
+
+// Only opacity and transforms change during flight.
+#teleport[open] {
+    width: 100vw;
+    max-width: none;
+    height: 100dvh;
+    max-height: none;
+    border: 0;
+    padding: 0;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle, #513590, #171534 37%, #090b22 80%);
+    color: #ffdd8e;
+    &::backdrop {
+        background: #090b22;
+    }
+    &::before, &::after {
+        content: '';
+        position: absolute;
+        width: min(105vmax, 1500px);
+        aspect-ratio: 1;
+        background: url('/wp-content/themes/pacurar2020/resources/ginger/warp.png') center / contain no-repeat;
+        animation: warp 800ms cubic-bezier(.36,.03,.87,.71) infinite both;
+    }
+    &::after {
+        animation-delay: -410ms;
+    }
+    .ginger-ship {
+        position: relative;
+        z-index: 1;
+        width: clamp(5rem, 12vmin, 10rem);
+        height: auto;
+        aspect-ratio: 50 / 72;
+        animation: launch 900ms ease-in-out both;
+    }
+    p {
+        position: absolute;
+        z-index: 2;
+        bottom: 14%;
+        font: 400 clamp(1.7rem, 5vw, 3rem)/1 var(--pixel-font);
+        text-shadow: 3px 4px #0f1030;
+    }
+}
+
+@keyframes warp {
+    0% { transform: scale(.33) rotate(-8deg); opacity: 0; }
+    28%, 75% { opacity: 1; }
+    100% { transform: scale(2.1) rotate(12deg); opacity: 0; }
+}
+
+@keyframes launch {
+    0% { transform: translate(-15vw, 45vh) rotate(24deg); }
+    45% { transform: translate(-1vw, 2vh) rotate(7deg); }
+    70% { transform: translateY(3vh) scale(1.12); opacity: 1; }
+    100% { transform: scale(.08); opacity: 0; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #teleport[open] {
+        &::before, &::after, .ginger-ship {
+            animation: none;
+        }
+    }
+}
+
+.ginger-groups {
+    display: flex;
+    gap: .5rem;
+    padding: .6rem .65rem 0;
+    button {
+        flex: 1;
+        font: 500 .85rem/1.5 var(--font-label);
+        padding: .55rem .25rem;
+        border-bottom: 2px solid #49456a;
+        color: #ddd4fa;
+        &[aria-pressed=true] {
+            color: var(--mint);
+            background: #232345;
+            border-color: var(--mint);
+        }
+    }
+}
+
+.ginger-menu.is-typing .ginger-groups {
+    display: none;
+}
+
+@media (max-width: 420px) {
+    .ginger-groups button {
+        font-size: .73rem;
+    }
+}
+
+// Only the brief arrival window is eligible for a cross-document transition.
+@media (prefers-reduced-motion: no-preference) {
+    html.landing::view-transition-old(root) {
+        animation: leave-orbit 740ms ease-in both;
+        mix-blend-mode: normal;
+    }
+    html.landing::view-transition-new(root) {
+        animation: enter-article 760ms cubic-bezier(.32,.08,.23,1) both;
+        mix-blend-mode: normal;
+    }
+    html.landing-css::before {
+        content: '';
+        position: fixed;
+        inset: 0;
+        z-index: 100001;
+        pointer-events: none;
+        background:
+            url('/wp-content/themes/pacurar2020/resources/ginger/warp.png') center / cover,
+            radial-gradient(circle, #513590, #171534 37%, #090b22 80%);
+        animation: leave-orbit 700ms ease-out both;
+    }
+}
+
+@keyframes leave-orbit {
+    from { transform: scale(1); opacity: 1; }
+    to { transform: scale(1.5); opacity: 0; }
+}
+
+@keyframes enter-article {
+    from { transform: scale(.9); opacity: 0; }
+    to { transform: scale(1); opacity: 1; }
+}

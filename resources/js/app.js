@@ -1,6 +1,13 @@
+import { familyLab } from './components/family-lab';
+import { sonify } from './components/sonify';
+import { readingTools } from './components/reading-tools';
+import { timeMachine } from './components/time-machine';
+import { initTeleport } from './components/teleport';
+import { familyHearts } from './components/secrets';
 import { initGinger } from './components/ginger';
 
 const ginger = initGinger();
+initTeleport();
 const pattern = ['ArrowUp', 'ArrowUp', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'ArrowLeft', 'ArrowRight', 'b', 'a'];
 let current = 0;
 
@@ -18,12 +25,18 @@ document.addEventListener('keydown', event => {
             ginger.open();
         } else if (event.shiftKey && event.code === 'Slash') {
             event.preventDefault();
-            window.location.href = '/random';
+            const random = document.querySelector('[data-command=random]');
+            if (random) random.click();
+            else window.location.href = '/random';
         }
         return;
     }
 
     if (event.altKey) return;
+    if (event.key === 'Escape' && document.querySelector('.lamp-off')) {
+        document.querySelector('.lamp-off').click();
+        return;
+    }
     const key = event.key.length === 1 ? event.key.toLowerCase() : event.key;
     current = key === pattern[current] ? current + 1 : Number(key === pattern[0]);
     const exit = key === 'Escape' && document.documentElement.classList.contains('geek-mode') &&
@@ -34,3 +47,18 @@ document.addEventListener('keydown', event => {
         window.dispatchEvent(new Event('toggle-geek'));
     }
 });
+
+const lab = document.querySelector('#family-lab');
+if (lab) familyLab(lab);
+
+const player = document.querySelector('.health-player');
+if (player) sonify(player);
+
+const reading = document.querySelector('.reading-tools');
+if (reading) readingTools(reading);
+
+const time = document.querySelector('#time-machine');
+if (time) timeMachine(time);
+
+const heart = document.querySelector('.photo-heart');
+if (heart) familyHearts(heart);

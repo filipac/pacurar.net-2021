@@ -1,3 +1,7 @@
+import { programs } from './lab-utils';
+import { addTools } from './ginger-tools';
+import { postSearch } from './ginger-search';
+import { secretCommand } from './secrets';
 import { createStarGame } from './star-game';
 
 const normalize = text => text.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '').trim();
@@ -10,14 +14,24 @@ export function initGinger() {
     const menu = dialog.querySelector('.ginger-menu');
     const game = dialog.querySelector('.ginger-game');
     const input = menu.querySelector('input');
+    addTools(menu);
+    const list = menu.querySelector('.ginger-actions');
     const actions = [...menu.querySelectorAll('[data-command]')];
-    const search = menu.querySelector('[data-command="search"]');
+    const groups = [...menu.querySelectorAll('[data-group]')];
+    let group = 'main';
+    function groupOf(command) {
+        if (Object.hasOwn(programs, command)) return 'family';
+        if (['health', 'trends', 'map', 'listen'].includes(command)) return 'health';
+        return 'main';
+    }
     const pet = menu.querySelector('.ginger-pet');
     const response = menu.querySelector('output');
     const shortcut = /Mac|iPhone|iPad/.test(navigator.platform) ? '⌘ K' : 'Ctrl K';
     launcher.querySelector('kbd').textContent = shortcut;
     launcher.title = 'Ginger · ' + shortcut;
     launcher.hidden = false;
+    const matches = () => [...list.querySelectorAll('[data-command]:not([hidden])')];
+    const posts = postSearch(menu, selectDefault);
     let selected;
     let stars;
     let petTimer;
@@ -29,20 +43,36 @@ export function initGinger() {
         selected?.classList.add('is-selected');
     }
 
+    function selectDefault() {
+        const query = normalize(input.value);
+        select(actions.find(action => !action.hidden && action.dataset.command === query) ?? matches()[0]);
+    }
+
     function filter() {
         const query = normalize(input.value);
+        menu.classList.toggle('is-typing', !!query);
+        list.scrollTop = 0;
+        posts.search(input.value.trim());
+        groups.forEach(tab => tab.setAttribute('aria-pressed', String(tab.dataset.group === group)));
         for (const action of actions) {
             const command = action.dataset.command;
             if (command === 'search') {
                 action.hidden = !query;
             } else if (command === 'shuffle' && !document.querySelector(':not(.journal-list) > .journal-mosaic > [data-size]')) {
                 action.hidden = true;
+            } else if (!query) {
+                action.hidden = groupOf(command) !== group;
             } else {
                 action.hidden = !command.startsWith(query) && !normalize(action.textContent).includes(query);
             }
         }
-        select(actions.find(action => !action.hidden));
+        selectDefault();
     }
+
+    groups.forEach(tab => tab.addEventListener('click', () => {
+        group = tab.dataset.group;
+        filter();
+    }));
 
     function reset() {
         stars?.stop();
@@ -51,6 +81,7 @@ export function initGinger() {
         game.hidden = true;
         menu.hidden = false;
         input.value = '';
+        group = 'main';
         filter();
     }
 
@@ -92,7 +123,10 @@ export function initGinger() {
     input.addEventListener('input', filter);
     input.form.addEventListener('submit', event => {
         event.preventDefault();
-        if (/^(pspsps|meow|miau)$/i.test(input.value.trim())) {
+        if (secretCommand(normalize(input.value), dialog)) {
+            input.value = '';
+            filter();
+        } else if (/^(pspsps|meow|miau)$/i.test(input.value.trim())) {
             input.value = '';
             filter();
             petGinger();
@@ -102,38 +136,40 @@ export function initGinger() {
     });
 
     menu.addEventListener('keydown', event => {
+        if (event.target.closest('.ginger-groups')) return;
         if (event.key !== 'ArrowUp' && event.key !== 'ArrowDown') return;
         event.preventDefault();
-        const matches = actions.filter(action => !action.hidden);
+        const options = matches();
         const offset = event.key === 'ArrowUp' ? -1 : 1;
-        const next = matches[(matches.indexOf(selected) + offset + matches.length) % matches.length];
+        const next = options[(options.indexOf(selected) + offset + options.length) % options.length];
         next.focus();
     });
-    for (const action of actions) {
-        action.addEventListener('focus', () => select(action));
-        action.addEventListener('click', () => {
-            switch (action.dataset.command) {
-                case 'play':
-                    game.hidden = false;
-                    menu.hidden = true;
-                    stars ??= createStarGame(game);
-                    stars.ready();
-                    break;
-                case 'geek':
-                    dialog.close();
-                    window.dispatchEvent(new Event('toggle-geek'));
-                    break;
-                case 'shuffle':
-                    dialog.close();
-                    window.dispatchEvent(new Event('roll-grid'));
-                    break;
-                case 'search':
-                    input.form.submit();
-                    break;
-                default:
-                    dialog.close();
-            }
-        });
-    }
+    list.addEventListener('focusin', event => {
+        const action = event.target.closest('[data-command]');
+        if (action) select(action);
+    });
+    list.addEventListener('click', event => {
+        const action = event.target.closest('[data-command]');
+        if (!action) return;
+        switch (action.dataset.command) {
+            case 'play':
+                posts.clear();
+                game.hidden = false;
+                menu.hidden = true;
+                stars ??= createStarGame(game);
+                stars.ready();
+                break;
+            case 'geek':
+            case 'shuffle':
+                dialog.close();
+                window.dispatchEvent(new Event(action.dataset.command === 'geek' ? 'toggle-geek' : 'roll-grid'));
+                break;
+            case 'search':
+                input.form.submit();
+                break;
+            default:
+                dialog.close();
+        }
+    });
     return {open};
 }

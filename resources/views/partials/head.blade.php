@@ -14,5 +14,6 @@
         })();
     </script>
 
+    @include('partials.teleport-arrival')
     @include('partials.inside_head')
 </head>
